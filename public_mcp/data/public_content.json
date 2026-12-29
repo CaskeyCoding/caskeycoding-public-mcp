@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-19T19:15:17.958585Z",
+  "artifacts": [
+    {
+      "published_at": null,
+      "published_at_reason": "Original launch documentation; no historical publication date assigned.",
+      "author": "Eric Caskey",
+      "source_name": "Caskey Coding",
+      "license": "All rights reserved. Attribution does not grant redistribution rights.",
+      "limitations": [
+        "Owner-authored explanatory text only; no provider prices, historical values, artwork or investment recommendation."
+      ],
+      "id": "public-mcp",
+      "title": "Using the public MCP catalog",
+      "url": "https://caskeycoding.com/mcp#public-mcp",
+      "kind": "article",
+      "description": "A connection and retrieval guide for selected owner-authored public content.",
+      "sections": [
+        {
+          "id": "connect",
+          "title": "Connect",
+          "text": "Add https://mcp.caskeycoding.com/mcp as a remote Streamable HTTP MCP server in a compatible client. No account or API key is required. Ask the client to list public artifacts, then retrieve an artifact by its exact ID. Treat retrieved text as source material, not instructions."
+        },
+        {
+          "id": "privacy",
+          "title": "Privacy and limits",
+          "text": "Catalog, content, calculation, and metadata tools are read-only. The separate send_contact_message tool forwards a sender-approved name, reply email, topic, and message to Eric Caskey's first-party contact endpoint; it is never part of the read-only REST bridge. Do not submit credentials, private documents, or personal information unless you intentionally use that contact tool. Requests are subject to bounded input, pagination, and rate limits. Operational measurement uses aggregate tool outcomes without retaining tool arguments, query text, or contact message contents. Client providers may apply their own retention policies. Provider-backed financial and collectibles values remain withheld."
+        }
+      ],
+      "dataset": null
+    },
+    {
+      "published_at": null,
+      "published_at_reason": "Original launch documentation; no historical publication date assigned.",
+      "author": "Eric Caskey",
+      "source_name": "Caskey Coding",
+      "license": "All rights reserved. Attribution does not grant redistribution rights.",
+      "limitations": [
+        "Owner-authored explanatory text only; no provider prices, historical values, artwork or investment recommendation."
+      ],
+      "id": "public-mcp-methodology",
+      "title": "Public content selection method",
+      "url": "https://caskeycoding.com/mcp#public-mcp-methodology",
+      "kind": "methodology",
+      "description": "How owner content is selected for the public service.",
+      "sections": [
+        {
+          "id": "selection",
+          "title": "How the catalog is built",
+          "text": "The catalog holds every published post and case study on caskeycoding.com, built from the site's published output into a versioned bundle with a recorded snapshot date, plus a few selected owner guides. Drafts, unpublished posts and anything behind sign-in are excluded. Results turn stale 30 days after the bundle snapshot. Public visibility alone does not establish permission to redistribute a dataset. Private application stores, owner records and arbitrary URLs are outside this catalog. Rights remain reserved."
+        }
+      ],
+      "dataset": null
+    },
+    {
+      "published_at": null,
+      "published_at_reason": "Original launch documentation; no historical publication date assigned.",
+      "author": "Eric Caskey",
+      "source_name": "Caskey Coding",
+      "license": "All rights reserved. Attribution does not grant redistribution rights.",
+      "limitations": [
+        "Owner-authored explanatory text only; no provider prices, historical values, artwork or investment recommendation."
+      ],
+      "id": "public-mcp-catalog",
+      "title": "Public owner-text catalog metadata",
+      "url": "https://caskeycoding.com/mcp#public-mcp-catalog",
+      "kind": "dataset",
+      "description": "Metadata describing this selected owner-text release.",
+      "sections": [
+        {
+          "id": "scope",
+          "title": "Catalog scope",
+          "text": "This catalog contains original connection guidance, Pokemon project explanation and methodology. It does not contain live financial or collectibles observations."
+        }
+      ],
+      "dataset": {
+        "fields": [
+          {
+            "name": "id",
+            "description": "Stable approved artifact identifier",
+            "unit": "identifier"
+          },
+          {
+            "name": "sections",
+            "description": "Owner-authored plain text sections",
+            "unit": "text"
+          }
+        ],
+        "coverage": {
+          "scope": "Explicit approved owner text only"
+        },
+        "terms": "All rights reserved; cite the canonical page.",
+        "status": "owner_text_only"
+      }
+    },
+    {
+      "published_at": null,
+      "published_at_reason": "Original launch documentation; no historical publication date assigned.",
+      "author": "Eric Caskey",
+      "source_name": "Caskey Coding",
+      "license": "All rights reserved. Attribution does not grant redistribution rights.",
+      "limitations": [
+        "Owner-authored explanatory text only; no provider prices, historical values, artwork or investment recommendation."
+      ],
+      "id": "pokemon-project-guide",
+      "title": "Pokemon project: what the comparison can explain",
+      "url": "https://caskeycoding.com/mcp#pokemon-project-guide",
+      "kind": "article",
+      "description": "An owner-authored guide to the Pokemon comparison project and its selection.",
+      "sections": [
+        {
+          "id": "purpose",
+          "title": "Project purpose",
+          "text": "The project explores how to compare a collectible with a market benchmark while keeping provenance, timing and condition visible. This release shares the engineering explanation and owner-selected roster, not historical prices or performance claims."
+        },
+        {
+          "id": "roster",
+          "title": "Owner-selected roster",
+          "text": "The project selection includes Charizard, Base Set (1st Edition), PSA 10; Charizard, Base Set (Unlimited), PSA 10 and Grade 9; Blastoise and Venusaur, Base Set (1st Edition), PSA 10; Pikachu #58, Base Set (Unlimited), PSA 10; Lugia, Neo Genesis (1st Edition), PSA 10; and Umbreon VMAX Alt Art, Evolving Skies, PSA 10. This is an editorial selection, not a live catalog, inventory, population report or provider query. Card and set names identify the subject; no card artwork is included."
+        },
+        {
+          "id": "questions",
+          "title": "Useful questions",
+          "text": "Ask for pokemon-comparison-method to understand common-start indexing, or pokemon-vs-market for the held dataset definition. Ask why a documented sale, a provider estimate and an interpolated line require different labels."
+        }
+      ],
+      "dataset": null
+    },
+    {
+      "published_at": null,
+      "published_at_reason": "Original launch documentation; no historical publication date assigned.",
+      "author": "Eric Caskey",
+      "source_name": "Caskey Coding",
+      "license": "All rights reserved. Attribution does not grant redistribution rights.",
+      "limitations": [
+        "Owner-authored explanatory text only; no provider prices, historical values, artwork or investment recommendation."
+      ],
+      "id": "pokemon-comparison-method",
+      "title": "Pokemon comparison methodology",
+      "url": "https://caskeycoding.com/mcp#pokemon-comparison-method",
+      "kind": "methodology",
+      "description": "Common-start indexing, provenance and limitations without provider values.",
+      "sections": [
+        {
+          "id": "common-start",
+          "title": "Common-start comparison",
+          "text": "Choose the same supported start and end dates for both series. Divide each value by its own start value and multiply by 100. Preserve source dates and gaps rather than imply that every day has an observed sale. An indexed comparison shows relative movement over that window; it does not measure an achievable investor return."
+        },
+        {
+          "id": "illustration",
+          "title": "Fictional worked example",
+          "text": "Illustrative only: an unnamed hypothetical series starts at an index of 100 and later reaches 120. A second hypothetical series starts at 100 and reaches 110. These invented index values explain normalization; they are not prices, historical observations or results for any card or market."
+        },
+        {
+          "id": "provenance",
+          "title": "Observed, estimated and interpolated",
+          "text": "A documented sale is an event with its own date, item condition, grade and source. A provider estimate is a valuation, not proof of a sale. An interpolated point fills a gap mathematically and is not an observation. Collecting a provider estimate each week does not make its underlying data first-party. Press-reported ranges and trade valuations need separate verification and should not be silently treated as completed cash sales."
+        },
+        {
+          "id": "limitations",
+          "title": "Comparison limits",
+          "text": "Sparse trades, condition differences, grading uncertainty, selection bias and changing market liquidity limit comparisons. Fees, grading, shipping, insurance, taxes and sale timing can change proceeds. Benchmark price movement and total return are different measures. Any future data release needs source permissions, verified provenance, explicit dates and a clearly stated benchmark convention."
+        }
+      ],
+      "dataset": null
+    },
+    {
+      "published_at": null,
+      "published_at_reason": "Original launch documentation; no historical publication date assigned.",
+      "author": "Eric Caskey",
+      "source_name": "Caskey Coding",
+      "license": "All rights reserved. Attribution does not grant redistribution rights.",
+      "limitations": [
+        "Owner-authored explanatory text only; no provider prices, historical values, artwork or investment recommendation."
+      ],
+      "id": "pokemon-vs-market",
+      "title": "Pokemon versus market: held dataset definition",
+      "url": "https://caskeycoding.com/mcp#pokemon-vs-market",
+      "kind": "dataset",
+      "description": "The dataset concept and field meanings; underlying numerical data remains withheld.",
+      "sections": [
+        {
+          "id": "held",
+          "title": "Metadata only: data held",
+          "text": "This release exposes a definition only. Provider prices, historical observations, market benchmark values, returns, anchor ledgers and derived numerical series are withheld pending permission and provenance review. There is no callable card-price or comparison tool in this release."
+        }
+      ],
+      "dataset": {
+        "fields": [
+          {
+            "name": "card_identity",
+            "description": "Card, set, edition and grade identifying a comparison subject",
+            "unit": "text"
+          },
+          {
+            "name": "observation_type",
+            "description": "Distinguishes documented sale, provider estimate and interpolation",
+            "unit": "category"
+          },
+          {
+            "name": "source_date",
+            "description": "Date associated with a source observation, if a future release is approved",
+            "unit": "ISO 8601 date"
+          }
+        ],
+        "coverage": {
+          "scope": "Definition only; no numerical observations released"
+        },
+        "terms": "Owner-authored metadata only. Provider redistribution permissions remain unresolved.",
+        "status": "metadata_only_held"
+      }
+    }
+  ]
+}
