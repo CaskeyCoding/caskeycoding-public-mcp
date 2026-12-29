@@ -17,11 +17,11 @@ MANIFEST_PATH = Path(__file__).parents[1] / "server.json"
 
 
 def test_v140_version_registration_annotations_and_packaging():
-    assert registry.VERSION == "1.4.1"
-    assert len(registry.REGISTRY) == 14
+    assert registry.VERSION == "1.5.0"
+    assert len(registry.REGISTRY) == 28
     assert "1.4.0" in [entry["version"] for entry in registry.VERSION_HISTORY]
-    assert registry.VERSION_HISTORY[-1]["version"] == "1.4.1"
-    assert "none are deprecated in 1.4.1" in registry.COMPATIBILITY_POLICY
+    assert registry.VERSION_HISTORY[-1]["version"] == "1.5.0"
+    assert "none are deprecated in 1.5.0" in registry.COMPATIBILITY_POLICY
 
     for name in CONTACT_TOOLS:
         assert name in registry.REGISTRY
@@ -45,12 +45,12 @@ def test_v140_version_registration_annotations_and_packaging():
     assert "send_contact_message" in SERVER_INSTRUCTIONS
 
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    assert manifest["version"] == "1.4.1"
+    assert manifest["version"] == "1.5.0"
     assert len(manifest["description"]) <= 100
 
     server = PublicServer(Corpus.load())
     listed = {tool.name: tool for tool in asyncio.run(server.list_tools())}
-    assert len(listed) == 14
+    assert len(listed) == 28
     assert listed["get_contact_info"].annotations.read_only_hint is True
     assert listed["get_contact_info"].annotations.destructive_hint is False
     assert listed["get_contact_info"].annotations.idempotent_hint is True

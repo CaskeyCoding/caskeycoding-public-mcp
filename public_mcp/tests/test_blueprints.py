@@ -382,6 +382,11 @@ def test_cursor_rejects_tampered_offsets_and_extra_keys():
     first = call("list_blueprints", {"limit": 2})
     cursor = first["pagination"]["next_cursor"]
     payload = json.loads(base64.urlsafe_b64decode(cursor.encode()))
+    with pytest.raises(InvalidRequest):
+        call(
+            "list_blueprints",
+            {"limit": 2, "cursor": encode_cursor({**payload, "offset": 1})},
+        )
     for offset in (-1, len(blueprints._BLUEPRINTS), True, "2"):
         tampered = {**payload, "offset": offset}
         with pytest.raises(InvalidRequest):
@@ -442,11 +447,11 @@ def test_standard_tool_module_contract(monkeypatch):
     ]
     assert (
         inspect.signature(blueprints.execute).parameters["tool_version"].default
-        == "1.4.1"
+        == "1.5.0"
     )
-    assert registry.VERSION == "1.4.1"
+    assert registry.VERSION == "1.5.0"
     assert registry.catalog_hash() == (
-        "fdd9733c88ee408b6826a4fb3151640f94a154597152714bc55c81c21f19d9c2"
+        "5ec97e2b1ee53e3e735cc31b37e8f734d5eff9ed75eaf9087d62e514a836adf1"
     )
     for name, (
         input_model,
@@ -456,7 +461,7 @@ def test_standard_tool_module_contract(monkeypatch):
     ) in blueprints.TOOLS.items():
         assert description
         assert blueprints.ANNOTATIONS[name] == EXPECTED_ANNOTATIONS
-        assert name not in registry.REGISTRY
+        assert name in registry.REGISTRY
         assert issubclass(result_model, blueprints.SuccessResult)
         args = input_model.model_validate(example, strict=True)
         raw = blueprints.execute(name, args)

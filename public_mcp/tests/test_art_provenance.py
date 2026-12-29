@@ -22,6 +22,10 @@ EXPECTED_IDS = {
     "first-impressions-astra-001",
     "first-impressions-fable-001",
     "first-impressions-k3-001",
+    "frontier-20261227-astra-001",
+    "frontier-20261227-fable-001",
+    "frontier-20261227-gemini-001",
+    "frontier-20261227-k3-001",
     "wander-fable-001",
 }
 EXPECTED_COLLECTIONS = [
@@ -44,6 +48,13 @@ EXPECTED_COLLECTIONS = [
         "series_title": "First Impressions",
         "work_count": 3,
         "active_count": 3,
+        "withdrawn_count": 0,
+    },
+    {
+        "series_slug": "frontier-20261227",
+        "series_title": "Frontier 20261227",
+        "work_count": 4,
+        "active_count": 4,
         "withdrawn_count": 0,
     },
     {
@@ -139,18 +150,18 @@ def _cursor(payload):
     return base64.urlsafe_b64encode(json.dumps(payload).encode()).decode()
 
 
-def _collection_signature(series_slug, limit):
+def _collection_signature(series_slug, limit, offset=0):
     return hashlib.sha256(
         json.dumps(
-            ["list_art_collections", series_slug, limit], sort_keys=True
+            ["list_art_collections", series_slug, limit, offset], sort_keys=True
         ).encode()
     ).hexdigest()
 
 
 def test_seed_integrity_and_real_collection_counts():
-    assert mod.SOURCE_COMMIT == "a20d5bf1689004b95d6598a57dfae4faa36cd20f"
+    assert mod.SOURCE_COMMIT == "7cda4f192dcd1813b3b71c2b2c23fa0502d546f6"
     assert re.fullmatch(r"[0-9a-f]{40}", mod.SOURCE_COMMIT)
-    assert len(mod._RECORDS) == 8
+    assert len(mod._RECORDS) == 12
     assert {record["id"] for record in mod._RECORDS} == EXPECTED_IDS
     assert len(mod._BY_ID) == len(mod._RECORDS)
     for record in mod._RECORDS:
@@ -163,7 +174,7 @@ def test_seed_integrity_and_real_collection_counts():
     assert mod._COLLECTIONS == EXPECTED_COLLECTIONS
     result = execute("list_art_collections", {})
     assert result["data"] == EXPECTED_COLLECTIONS
-    assert result["pagination"]["total_count"] == 4
+    assert result["pagination"]["total_count"] == 5
     assert all(
         row["active_count"] + row["withdrawn_count"] == row["work_count"]
         for row in result["data"]
@@ -449,7 +460,7 @@ def test_malformed_cursor_is_invalid(cursor):
         {"offset": True, "sig": None},
         {"offset": -1, "sig": None},
         {"offset": 1.0, "sig": None},
-        {"offset": 4, "sig": None},
+        {"offset": 5, "sig": None},
         {"offset": 999, "sig": None},
         [1, 2],
     ],
@@ -460,6 +471,17 @@ def test_cursor_structure_signature_and_offsets_are_validated(position):
         position["sig"] = signature
     args = mod.ListArtCollectionsInput.model_validate(
         {"limit": 1, "cursor": _cursor(position)}, strict=True
+    )
+    with pytest.raises(InvalidRequest):
+        mod.execute("list_art_collections", args)
+
+
+def test_valid_offset_edit_is_rejected():
+    first = execute("list_art_collections", {"limit": 1})
+    payload = json.loads(base64.urlsafe_b64decode(first["pagination"]["next_cursor"]))
+    payload["offset"] = 2
+    args = mod.ListArtCollectionsInput.model_validate(
+        {"limit": 1, "cursor": _cursor(payload)}, strict=True
     )
     with pytest.raises(InvalidRequest):
         mod.execute("list_art_collections", args)
@@ -564,11 +586,11 @@ def test_standard_tool_contract_and_public_registry_invariance():
         "args",
         "tool_version",
     ]
-    assert inspect.signature(mod.execute).parameters["tool_version"].default == "1.4.1"
-    assert VERSION == "1.4.1"
+    assert inspect.signature(mod.execute).parameters["tool_version"].default == "1.5.0"
+    assert VERSION == "1.5.0"
     assert (
         catalog_hash()
-        == "fdd9733c88ee408b6826a4fb3151640f94a154597152714bc55c81c21f19d9c2"
+        == "5ec97e2b1ee53e3e735cc31b37e8f734d5eff9ed75eaf9087d62e514a836adf1"
     )
     for name, (input_model, description, example, result_model) in mod.TOOLS.items():
         assert mod.TITLES[name]
@@ -579,12 +601,12 @@ def test_standard_tool_contract_and_public_registry_invariance():
             "idempotent_hint": True,
             "open_world_hint": False,
         }
-        assert name not in REGISTRY
+        assert name in REGISTRY
         assert "atlas" not in name
         args = input_model.model_validate(example, strict=True)
         raw = mod.execute(name, args)
         assert raw["status"] == "ok"
-        assert raw["tool_version"] == "1.4.1"
+        assert raw["tool_version"] == "1.5.0"
         assert raw["snapshot_at"] == mod.SNAPSHOT_AT
         assert raw["as_of"] is None
         assert raw["as_of_reason"]

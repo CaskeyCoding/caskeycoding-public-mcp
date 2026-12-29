@@ -90,7 +90,7 @@ def test_existing_secure_string_allows_normal_requests(
     assert "PASS initialize" in output
     assert "PASS search" in output
     assert "PASS limiter" in output
-    assert "package version 1.4.1" in output
+    assert "package version 1.5.0" in output
 
 
 def test_missing_salt_parameter_fails_metadata_and_request_checks(

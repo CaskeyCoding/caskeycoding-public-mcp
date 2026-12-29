@@ -45,7 +45,7 @@ from public_mcp.models import (
     Search,
 )
 
-EXPECTED_V141_HASH = "fdd9733c88ee408b6826a4fb3151640f94a154597152714bc55c81c21f19d9c2"
+EXPECTED_V150_HASH = "5ec97e2b1ee53e3e735cc31b37e8f734d5eff9ed75eaf9087d62e514a836adf1"
 ENABLED_ENV = {
     "PUBLIC_MCP_ENABLED": "true",
     "HOST_ALLOWED": "mcp.caskeycoding.com",
@@ -168,10 +168,10 @@ def _encode_cursor(payload: object) -> str:
     return base64.urlsafe_b64encode(json.dumps(payload).encode("utf-8")).decode("ascii")
 
 
-def test_default_v141_fail_closed_staging_and_packaging_allowlist():
+def test_default_v150_released_catalog_and_packaging_allowlist():
     assert len(K31_TOOL_NAMES) == 14
-    assert registry.VERSION == "1.4.1"
-    assert registry.catalog_hash() == EXPECTED_V141_HASH
+    assert registry.VERSION == "1.5.0"
+    assert registry.catalog_hash() == EXPECTED_V150_HASH
 
     checked_in = json.loads(
         (Path(__file__).parents[1] / "generated" / "catalog.json").read_text(
@@ -180,7 +180,8 @@ def test_default_v141_fail_closed_staging_and_packaging_allowlist():
     )
     assert checked_in == registry.generated_catalog()
 
-    assert tuple(registry.UNRELEASED_TOOL_MODULES) == K31_MODULES
+    assert tuple(registry.UNRELEASED_TOOL_MODULES) == ()
+    assert set(registry.TOOL_MODULES) >= set(K31_MODULES)
     assert atlas not in registry.TOOL_MODULES
     assert atlas not in registry.UNRELEASED_TOOL_MODULES
 
@@ -188,12 +189,12 @@ def test_default_v141_fail_closed_staging_and_packaging_allowlist():
         assert filename in build.RUNTIME_FILES
 
     for tool_name in K31_TOOL_NAMES:
-        assert tool_name in registry.IMPLEMENTED_UNRELEASED
-        assert tool_name not in registry.REGISTRY
+        assert tool_name not in registry.IMPLEMENTED_UNRELEASED
+        assert tool_name in registry.REGISTRY
         assert registry.INVENTORY[tool_name] == {
             "wave": "next",
-            "release_state": "unreleased",
-            "version": None,
+            "release_state": "released",
+            "version": "1.5.0",
         }
     for atlas_name in ATLAS_TOOL_NAMES:
         assert atlas_name in registry.IMPLEMENTED_UNRELEASED
@@ -204,37 +205,36 @@ def test_default_v141_fail_closed_staging_and_packaging_allowlist():
         patch("public_mcp.handler.admit", return_value=True),
     ):
         mcp_tools = {tool["name"] for tool in _mcp_list_tools()}
-        assert len(mcp_tools) == 14
-        assert not (mcp_tools & set(K31_TOOL_NAMES))
+        assert len(mcp_tools) == 28
+        assert set(K31_TOOL_NAMES) <= mcp_tools
         assert not (mcp_tools & set(ATLAS_TOOL_NAMES))
 
         openapi_resp = handler(_http_event("/openapi.json", method="GET"), {})
         assert openapi_resp["statusCode"] == 200
         openapi_paths = set(json.loads(openapi_resp["body"])["paths"])
-        assert len(openapi_paths) == 13
+        assert len(openapi_paths) == 27
         for tool_name in K31_TOOL_NAMES:
-            assert f"/tools/{tool_name}" not in openapi_paths
+            assert f"/tools/{tool_name}" in openapi_paths
+        assert "/tools/send_contact_message" not in openapi_paths
 
     with (
         patch.dict(os.environ, ENABLED_ENV, clear=False),
         patch("public_mcp.handler.admit") as admit_mock,
     ):
-        for mod in K31_MODULES:
-            for tool_name, entry in mod.TOOLS.items():
-                status, body = _rest_call_tool(tool_name, entry[2])
-                assert status == 404, (tool_name, status, body)
-                assert body == {"message": "Not found"}
+        status, body = _rest_call_tool("send_contact_message", {})
+        assert status == 404
+        assert body == {"message": "Not found"}
         assert admit_mock.call_count == 0
 
     with pytest.raises(ValidationError):
         Search.model_validate({"query": "Six Rounds", "kind": "lab"}, strict=True)
 
-    v141_search = Corpus.load().execute(
+    released_search = Corpus.load().execute(
         "search_public_content",
-        Search.model_validate({"query": "Six Rounds", "limit": 50}, strict=True),
+        CatalogSearch.model_validate({"query": "Six Rounds", "limit": 50}, strict=True),
     )
-    assert all(row["kind"] != "lab" for row in v141_search["data"])
-    assert not any(row["id"] == "lab-six-rounds" for row in v141_search["data"])
+    assert released_search["data"][0]["id"] == "lab-six-rounds"
+    assert released_search["data"][0]["kind"] == "lab"
 
 
 def test_release_candidate_all_14_k31_tools_via_mcp_and_rest_and_atomic_restore():
@@ -296,7 +296,7 @@ def test_release_candidate_all_14_k31_tools_via_mcp_and_rest_and_atomic_restore(
                     assert "source_files" not in json.dumps(rest_body)
 
     # Atomic restoration on normal exit
-    assert registry.catalog_hash() == EXPECTED_V141_HASH
+    assert registry.catalog_hash() == EXPECTED_V150_HASH
     assert registry.REGISTRY == baseline_registry
     assert registry.TOOL_TITLES == baseline_titles
     assert registry.TOOL_ANNOTATIONS == baseline_annotations
@@ -309,7 +309,7 @@ def test_release_candidate_all_14_k31_tools_via_mcp_and_rest_and_atomic_restore(
             assert len(registry.REGISTRY) == 28
             raise RuntimeError("boom")
 
-    assert registry.catalog_hash() == EXPECTED_V141_HASH
+    assert registry.catalog_hash() == EXPECTED_V150_HASH
     assert registry.REGISTRY == baseline_registry
     assert registry.IMPLEMENTED_UNRELEASED == baseline_unreleased
 
@@ -481,6 +481,7 @@ def test_pub21_catalog_search_entry_point_all_five_assertions_mcp_and_rest():
                     registry.VERSION,
                     corpus._lab_state()["digest"],
                     {"kind": None, "query": "Six Rounds"},
+                    5,
                 ],
                 sort_keys=True,
             ).encode()

@@ -541,7 +541,7 @@ def _envelope(tool_version, data, limitations, basis, as_of_reason):
     }
 
 
-def execute(name: str, args, tool_version: str = "1.4.1") -> dict:
+def execute(name: str, args, tool_version: str = "1.5.0") -> dict:
     if name not in TOOLS:
         from .content import InvalidRequest
 

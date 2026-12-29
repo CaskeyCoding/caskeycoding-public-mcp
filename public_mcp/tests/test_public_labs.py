@@ -11,7 +11,7 @@ from public_mcp import public_labs, registry
 from public_mcp.content import InvalidRequest
 from public_mcp.models import result_contract
 
-EXPECTED_HASH = "fdd9733c88ee408b6826a4fb3151640f94a154597152714bc55c81c21f19d9c2"
+EXPECTED_HASH = "5ec97e2b1ee53e3e735cc31b37e8f734d5eff9ed75eaf9087d62e514a836adf1"
 
 
 @pytest.fixture(autouse=True)
@@ -252,8 +252,19 @@ def test_cursor_is_bound_to_query_limit_signature_and_offset():
     ):
         with pytest.raises(InvalidRequest):
             execute("search_public_labs", payload)
-    sig = public_labs._search_signature("board", 1)
-    wrong_sig = ("0" if sig[-1] != "0" else "1") + sig[1:]
+    position = json.loads(base64.urlsafe_b64decode(cursor.encode()))
+    position["offset"] = 2
+    with pytest.raises(InvalidRequest):
+        execute(
+            "search_public_labs",
+            {
+                "query": "board",
+                "limit": 1,
+                "cursor": encode_payload(position),
+            },
+        )
+    sig = public_labs._search_signature("board", 1, 1)
+    wrong_sig = ("0" if sig[0] != "0" else "1") + sig[1:]
     with pytest.raises(InvalidRequest):
         execute(
             "search_public_labs",
@@ -354,11 +365,11 @@ def test_module_contract_and_public_registry_invariance():
         result_model.model_validate(raw, strict=True).model_dump()
         result_contract(result_model).validate_python(raw, strict=True).model_dump()
         assert len(json.dumps(raw, allow_nan=False).encode("utf-8")) < 480_000
-        assert name not in registry.REGISTRY
+        assert name in registry.REGISTRY
     signature = inspect.signature(public_labs.execute)
     assert list(signature.parameters) == ["name", "args", "tool_version"]
-    assert signature.parameters["tool_version"].default == "1.4.1"
-    assert registry.VERSION == "1.4.1"
+    assert signature.parameters["tool_version"].default == "1.5.0"
+    assert registry.VERSION == "1.5.0"
     assert registry.catalog_hash() == EXPECTED_HASH
     checked_in = json.loads(
         (Path(__file__).parents[1] / "generated" / "catalog.json").read_text(

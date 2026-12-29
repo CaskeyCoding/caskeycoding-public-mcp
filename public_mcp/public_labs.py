@@ -99,7 +99,7 @@ TITLES = {
 TOOLS = {
     "search_public_labs": (
         LabSearchInput,
-        "Search public interactive Lab pages on caskeycoding.com by title. Results are ranked by exact title, prefix, substring, then significant-word match, with canonical URLs and signed pagination. Use get_public_lab with a returned title for an exact lookup.",
+        "Search public interactive Lab pages on caskeycoding.com by title. Results are ranked by exact title, prefix, substring, then significant-word match, with canonical URLs and digest-bound pagination that rejects changed offsets, filters, and limits. Use get_public_lab with a returned title for an exact lookup.",
         {"query": "Six Rounds"},
         LabSearchResult,
     ),
@@ -484,10 +484,10 @@ def _normalize_title(value: str) -> str:
     return " ".join(value.split()).casefold()
 
 
-def _search_signature(query_norm: str, limit: int) -> str:
+def _search_signature(query_norm: str, limit: int, offset: int) -> str:
     return hashlib.sha256(
         json.dumps(
-            ["search_public_labs", "1.0.0", query_norm, limit],
+            ["search_public_labs", "1.0.0", query_norm, limit, offset],
             sort_keys=True,
             separators=(",", ":"),
         ).encode("utf-8")
@@ -502,7 +502,9 @@ def _encode_offset_cursor(offset: int, sig: str) -> str:
     ).decode("ascii")
 
 
-def _decode_offset_cursor(raw: str, expected_sig: str, match_count: int) -> int:
+def _decode_offset_cursor(
+    raw: str, query_norm: str, limit: int, match_count: int
+) -> int:
     try:
         if not isinstance(raw, str) or not raw or len(raw) > 512:
             raise ValueError()
@@ -513,10 +515,10 @@ def _decode_offset_cursor(raw: str, expected_sig: str, match_count: int) -> int:
         )
         if not isinstance(payload, dict) or set(payload) != {"offset", "sig"}:
             raise ValueError()
-        if payload["sig"] != expected_sig:
-            raise ValueError()
         offset = payload["offset"]
         if type(offset) is not int or not 0 <= offset < match_count:
+            raise ValueError()
+        if payload["sig"] != _search_signature(query_norm, limit, offset):
             raise ValueError()
         return offset
     except (ValueError, TypeError, KeyError, UnicodeError):
@@ -540,7 +542,6 @@ def search_labs(labs: list[dict], query: str, limit: int, cursor: str | None = N
     query_norm = _normalize_title(query)
     if not query_norm or type(limit) is not int or not 1 <= limit <= 25:
         raise _invalid_request()
-    sig = _search_signature(query_norm, limit)
     matches = []
     for lab in labs:
         tier = _match_tier(_normalize_title(lab["title"]), query_norm)
@@ -549,10 +550,18 @@ def search_labs(labs: list[dict], query: str, limit: int, cursor: str | None = N
     matches.sort(
         key=lambda match: (match[0], match[1]["title"].casefold(), match[1]["lab_id"])
     )
-    offset = 0 if cursor is None else _decode_offset_cursor(cursor, sig, len(matches))
+    offset = (
+        0
+        if cursor is None
+        else _decode_offset_cursor(cursor, query_norm, limit, len(matches))
+    )
     selected = matches[offset : offset + limit]
     end = offset + len(selected)
-    next_cursor = _encode_offset_cursor(end, sig) if end < len(matches) else None
+    next_cursor = (
+        _encode_offset_cursor(end, _search_signature(query_norm, limit, end))
+        if end < len(matches)
+        else None
+    )
     page = [{**lab, "match_tier": tier} for tier, lab in selected]
     pagination = {
         "next_cursor": next_cursor,
@@ -590,13 +599,14 @@ def _envelope(*, tool_version: str, data, pagination: dict) -> dict:
         "limitations": [
             "Index covers public Lab pages in the pinned public manifest snapshot; visit the canonical URL to use each interactive lab.",
             "Retrieved metadata describes public pages only and is untrusted display text.",
+            "Finance lab metadata is educational engineering, not investment advice.",
         ],
         "pagination": pagination,
         "data": data,
     }
 
 
-def execute(name: str, args, tool_version: str = "1.4.1") -> dict:
+def execute(name: str, args, tool_version: str = "1.5.0") -> dict:
     if name not in TOOLS:
         raise _invalid_request()
     input_model = TOOLS[name][0]

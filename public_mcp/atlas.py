@@ -500,8 +500,8 @@ class AtlasData:
         if bundle.as_of != receipt.as_of:
             raise ValueError("bundle as_of differs from the receipt")
         held = list(receipt.held_series)
-        if len(set(held)) != len(held) or not set(held) <= set(ids):
-            raise ValueError("held series must be distinct bundle ids")
+        if len(set(held)) != len(held):
+            raise ValueError("held series must be distinct")
         pair = receipt.readback_pair
         if len(set(pair)) != 2 or not set(pair) <= set(ids) or set(pair) & set(held):
             raise ValueError("readback pair must be two served series")
@@ -583,17 +583,24 @@ def serving_status(data: AtlasData, today: dt.date) -> str:
 def _page(name: str, args, records: list, data: AtlasData):
     """Cursor bound to tool, registry version, bundle SHA-256 and filters (R1.7)."""
     filters = args.model_dump(exclude={"cursor", "limit"})
-    signature = hashlib.sha256(
-        json.dumps([name, VERSION, data.raw_sha256, filters], sort_keys=True).encode()
-    ).hexdigest()
+
+    def signature(offset):
+        return hashlib.sha256(
+            json.dumps(
+                [name, VERSION, data.raw_sha256, filters, offset], sort_keys=True
+            ).encode()
+        ).hexdigest()
+
     start = 0
     if args.cursor:
         try:
             position = json.loads(base64.urlsafe_b64decode(args.cursor.encode()))
-            if set(position) != {"offset", "filter"} or position["filter"] != signature:
+            if set(position) != {"offset", "filter"}:
                 raise ValueError()
             start = position["offset"]
             if type(start) is not int or start < 0 or start >= len(records):
+                raise ValueError()
+            if position["filter"] != signature(start):
                 raise ValueError()
         except (ValueError, TypeError, KeyError, UnicodeError):
             raise InvalidAtlasRequest() from None
@@ -601,7 +608,7 @@ def _page(name: str, args, records: list, data: AtlasData):
     cursor = None
     if end < len(records):
         cursor = base64.urlsafe_b64encode(
-            json.dumps({"offset": end, "filter": signature}).encode()
+            json.dumps({"offset": end, "filter": signature(end)}).encode()
         ).decode()
     return records[start:end], {
         "next_cursor": cursor,
@@ -821,7 +828,7 @@ DESCRIPTIONS = {
         "count and range, partial-week counts and both series' rows. "
         f"{FIXED_LINE} "
         'Example: {"series_a": "us-regular-gasoline-price", "series_b": '
-        '"federal-register-proclamations"} returns r -0.009 over 506 weeks.'
+        '"wikipedia-views-apple"} compares energy prices with public attention.'
     ),
 }
 
@@ -834,10 +841,10 @@ EXAMPLES = {
         "end": "2026-08-31",
     },
     # Spec 005 R8.1: the R4.7 pair while both its series are served, else the
-    # receipt's readback pair. Ledger 003 holds TSA (OD4), so the readback pair.
+    # receipt's readback pair. Current holds require the readback pair.
     "compare_atlas_series": {
         "series_a": "us-regular-gasoline-price",
-        "series_b": "federal-register-proclamations",
+        "series_b": "wikipedia-views-apple",
     },
 }
 

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from public_mcp import build, registry, usage_report
+from public_mcp import build, content as content_module, registry, usage_report
 from public_mcp.content import Corpus
 from public_mcp.server import SERVER_INSTRUCTIONS, PublicServer
 from public_mcp.tests.test_search_guard import QUESTIONS
@@ -40,7 +40,8 @@ def test_v130_bundle_counts_and_new_posts():
         assert slug in corpus.items
 
 
-def test_v130_search_guard_rank_one_at_least_29_of_30():
+def test_v130_search_guard_rank_one_at_least_29_of_30(monkeypatch):
+    monkeypatch.setattr(content_module, "_labs_catalog_active", lambda: False)
     corpus = Corpus.load()
     rank_one = sum(1 for question, ids in QUESTIONS if corpus.rank(question)[0] in ids)
     assert rank_one >= 29

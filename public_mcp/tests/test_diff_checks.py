@@ -227,7 +227,7 @@ def test_tool_contract_examples_and_registry_invariance():
         "args",
         "tool_version",
     ]
-    assert inspect.signature(execute).parameters["tool_version"].default == "1.4.1"
+    assert inspect.signature(execute).parameters["tool_version"].default == "1.5.0"
     for name, (
         input_model,
         description,
@@ -238,13 +238,13 @@ def test_tool_contract_examples_and_registry_invariance():
         assert diff_checks.ANNOTATIONS[name] == EXPECTED_ANNOTATIONS
         args = input_model.model_validate(example, strict=True)
         raw = check_envelope(execute(name, args), result_model)
-        assert raw["tool_version"] == "1.4.1"
-        assert name not in registry.REGISTRY
+        assert raw["tool_version"] == "1.5.0"
+        assert name in registry.REGISTRY
         assert "atlas" not in name
 
-    assert registry.VERSION == "1.4.1"
+    assert registry.VERSION == "1.5.0"
     assert registry.catalog_hash() == (
-        "fdd9733c88ee408b6826a4fb3151640f94a154597152714bc55c81c21f19d9c2"
+        "5ec97e2b1ee53e3e735cc31b37e8f734d5eff9ed75eaf9087d62e514a836adf1"
     )
     checked_in = json.loads(
         (Path(__file__).parents[1] / "generated" / "catalog.json").read_text(
@@ -252,7 +252,7 @@ def test_tool_contract_examples_and_registry_invariance():
         )
     )
     assert checked_in == registry.generated_catalog()
-    assert not set(diff_checks.TOOLS) & {tool["name"] for tool in checked_in["tools"]}
+    assert set(diff_checks.TOOLS) <= {tool["name"] for tool in checked_in["tools"]}
 
 
 def test_canary_diff_counts_exactly_and_never_echoes_input():

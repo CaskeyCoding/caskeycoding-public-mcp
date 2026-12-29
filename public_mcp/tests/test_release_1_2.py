@@ -12,7 +12,7 @@ from pydantic import ValidationError
 
 from public_mcp import bundle as bundle_module
 from public_mcp import content as content_module
-from public_mcp import registry
+from public_mcp import public_labs, registry
 from public_mcp.content import Corpus, InvalidRequest
 from public_mcp.handler import handler
 from public_mcp.models import Content, Dataset, Listing, Methodology, Search
@@ -119,7 +119,7 @@ def test_additive_output_fields_and_pagination_total_count():
 
     listed = corpus.execute("list_public_artifacts", Listing(limit=5))
     assert listed["pagination"]["count"] == 5
-    assert listed["pagination"]["total_count"] == len(corpus.items)
+    assert listed["pagination"]["total_count"] == len(corpus._lab_state()["items"])
     assert listed["pagination"]["truncated"] is True
     for row in listed["data"]:
         assert "published_at" in row
@@ -173,9 +173,7 @@ def test_listing_sort_published_desc_and_cursor_binding():
     ]
     assert all(row["published_at"] is None for row in published_desc["data"][3:])
     assert [row["id"] for row in default_order["data"][-3:]] == [
-        "bundle-post-one",
-        "bundle-post-two",
-        "case-study-served-example",
+        f"lab-{row['lab_id']}" for row in public_labs._LABS[-3:]
     ]
 
     first = corpus.execute("list_public_artifacts", Listing(limit=1, sort="default"))

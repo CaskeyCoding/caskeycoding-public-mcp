@@ -504,14 +504,14 @@ def _recipe_row(row):
     }
 
 
-def _cursor_signature(lab_id, limit):
+def _cursor_signature(lab_id, limit, offset):
     return hashlib.sha256(
-        json.dumps(["list_lab_recipes", lab_id, limit], sort_keys=True).encode()
+        json.dumps(["list_lab_recipes", lab_id, limit, offset], sort_keys=True).encode()
     ).hexdigest()
 
 
 def _encode_cursor(offset, lab_id, limit):
-    payload = {"offset": offset, "sig": _cursor_signature(lab_id, limit)}
+    payload = {"offset": offset, "sig": _cursor_signature(lab_id, limit, offset)}
     return base64.urlsafe_b64encode(
         json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
     ).decode()
@@ -525,10 +525,10 @@ def _decode_cursor(cursor, lab_id, limit, record_count):
         position = json.loads(raw)
         if not isinstance(position, dict) or set(position) != {"offset", "sig"}:
             raise ValueError()
-        if position["sig"] != _cursor_signature(lab_id, limit):
-            raise ValueError()
         offset = position["offset"]
         if type(offset) is not int or offset < 0 or offset >= record_count:
+            raise ValueError()
+        if position["sig"] != _cursor_signature(lab_id, limit, offset):
             raise ValueError()
         return offset
     except (ValueError, TypeError, KeyError, UnicodeError, binascii.Error):
@@ -650,7 +650,7 @@ def _inspect_fault_matrix(args, tool_version):
     return _envelope(tool_version, data, pagination, FAULT_LIMITATIONS, artifact_count)
 
 
-def execute(name: str, args, tool_version: str = "1.4.1") -> dict:
+def execute(name: str, args, tool_version: str = "1.5.0") -> dict:
     if name not in TOOLS:
         _invalid()
     input_model = TOOLS[name][0]

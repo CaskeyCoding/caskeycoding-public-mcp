@@ -16,7 +16,7 @@ from mcp.server.streamable_http_manager import (
 from public_mcp import handler as handler_module
 from public_mcp import registry
 from public_mcp import server as server_module
-from public_mcp.models import Listing
+from public_mcp.models import CatalogListing
 from public_mcp.server import PublicServer
 
 HANDLER_PATH = Path(__file__).parents[1] / "handler.py"
@@ -187,7 +187,7 @@ print("OK")
 def test_list_tools_caches_schemas_across_calls_and_instances():
     server_module._TOOL_DESCRIPTOR_CACHE["key"] = None
     calls = {"input": 0, "output": 0}
-    orig_input = Listing.model_json_schema
+    orig_input = CatalogListing.model_json_schema
     listing_contract = registry.REGISTRY["list_public_artifacts"][3]
     orig_output = listing_contract.json_schema
 
@@ -200,7 +200,7 @@ def test_list_tools_caches_schemas_across_calls_and_instances():
         return orig_output(*args, **kwargs)
 
     with (
-        patch.object(Listing, "model_json_schema", side_effect=tracked_input),
+        patch.object(CatalogListing, "model_json_schema", side_effect=tracked_input),
         patch.object(listing_contract, "json_schema", side_effect=tracked_output),
     ):
         first = asyncio.run(PublicServer(None, telemetry_class="external").list_tools())
@@ -213,7 +213,7 @@ def test_list_tools_caches_schemas_across_calls_and_instances():
     assert calls == {"input": 1, "output": 1}
     assert len(first) == len(registry.REGISTRY)
     assert first == second == third
-    assert schema == Listing.model_json_schema()
+    assert schema == CatalogListing.model_json_schema()
     assert PublicServer(None)._tool_input_schema("nonexistent_tool") is None
 
 

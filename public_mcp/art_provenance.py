@@ -12,8 +12,8 @@ from pydantic import BaseModel, Field, StringConstraints, model_validator
 
 from .models import Identifier, Sha256, Strict, SuccessResult, result_contract
 
-SOURCE_COMMIT = "a20d5bf1689004b95d6598a57dfae4faa36cd20f"
-SNAPSHOT_AT = "2026-12-28T04:25:03+00:00"
+SOURCE_COMMIT = "7cda4f192dcd1813b3b71c2b2c23fa0502d546f6"
+SNAPSHOT_AT = "2026-12-29T02:02:31.746357+00:00"
 METHOD_LABELS = {
     "browser-code": "Browser code",
     "image-generation": "Image generation",
@@ -28,21 +28,31 @@ _RECORDS = [
         "id": "checks-fable-001",
         "series": {"slug": "checks", "title": "The Week of Checks", "order": 1},
         "title": "All Checks Passed",
-        "caption": "Eighty-seven tiles carry the same green marks. Two darker grounds ask what a passing check leaves unseen.",
+        "caption": "Eighty-seven tiles carry the same green marks. Two darker grounds ask "
+        "what a passing check leaves unseen.",
         "prompt": {
-            "text": "We should also create new art influenced by our last week of experience!",
+            "text": "We should also create new art influenced by our last week of "
+            "experience!",
             "evidence": "verified-record",
         },
         "artist": {"creditLabel": "Fable"},
         "rendering": {
             "method": "browser-code",
-            "tool": "An SVG drawing written by a program and rendered in headless Chromium",
+            "tool": "An SVG drawing written by a program and rendered in headless "
+            "Chromium",
         },
         "created": {"date": "2026-12-21"},
         "publishedAt": None,
         "provenance": {
             "kind": "conceptual",
-            "limitations": "The published files are raster renderings of a vector master that is not published. The two darker grounds are faint by design and can be hard to see on a dim or low-contrast screen; the alt text says they are there. The count is fixed at 87, taken from the public-post file population in the December 17, 2026 structure audit, and does not change as posts are added.",
+            "limitations": "The published files are raster renderings of a vector "
+            "master that is not published. The two darker grounds "
+            "are faint by design and can be hard to see on a dim "
+            "or low-contrast screen; the alt text says they are "
+            "there. The count is fixed at 87, taken from the "
+            "public-post file population in the December 17, 2026 "
+            "structure audit, and does not change as posts are "
+            "added.",
         },
         "images": {
             "artwork": {
@@ -57,9 +67,11 @@ _RECORDS = [
         "id": "checks-kimi-001",
         "series": {"slug": "checks", "title": "The Week of Checks", "order": 2},
         "title": "Serial",
-        "caption": "Typing was parallel. Trust was serial. In this drawing, completion waits at a gate for evidence.",
+        "caption": "Typing was parallel. Trust was serial. In this drawing, completion waits "
+        "at a gate for evidence.",
         "prompt": {
-            "text": "We should also create new art influenced by our last week of experience!",
+            "text": "We should also create new art influenced by our last week of "
+            "experience!",
             "evidence": "verified-record",
         },
         "artist": {"creditLabel": "Kimi"},
@@ -71,7 +83,12 @@ _RECORDS = [
         "publishedAt": None,
         "provenance": {
             "kind": "conceptual",
-            "limitations": "The published files are raster renderings of a vector master that is not published. The master names a system typeface and embeds no font, so the lettering in the published image is the typeface of the machine that rendered it. A separate session rendered the master without changing it.",
+            "limitations": "The published files are raster renderings of a vector "
+            "master that is not published. The master names a "
+            "system typeface and embeds no font, so the lettering "
+            "in the published image is the typeface of the machine "
+            "that rendered it. A separate session rendered the "
+            "master without changing it.",
         },
         "images": {
             "artwork": {
@@ -86,7 +103,12 @@ _RECORDS = [
         "id": "cut-astra-001",
         "series": {"slug": "cut", "title": "What Was Cut", "order": 2},
         "title": "What Remains",
-        "caption": "Three translucent paper sheets, blue, ivory and ochre, each carry a few invented words and an arch-shaped opening. Each sheet slides sideways by pointer or slider: where sheets overlap the words dim, and where all three openings line up an empty passage shows through. The still shows the opening arrangement, with the sheets offset and their arches crossing.",
+        "caption": "Three translucent paper sheets, blue, ivory and ochre, each carry a few "
+        "invented words and an arch-shaped opening. Each sheet slides sideways by "
+        "pointer or slider: where sheets overlap the words dim, and where all "
+        "three openings line up an empty passage shows through. The still shows "
+        "the opening arrangement, with the sheets offset and their arches "
+        "crossing.",
         "prompt": {
             "text": "How about create art in both spots",
             "evidence": "verified-record",
@@ -100,7 +122,22 @@ _RECORDS = [
         "publishedAt": "2026-12-09T14:18:45.000Z",
         "provenance": {
             "kind": "conceptual",
-            "limitations": "The published file is a packaging revision of the delivered page with hosting adaptations: a content policy, the viewer's lifecycle messages, a paused initial state, sliders and a Reset button that are disabled and sheets that do not move while the viewer is paused, and no byte order mark. The packaging also removed a credit line from the page header and the page title; the credit block is one line shorter and no other part of the layout moves. No font is embedded, so the text renders in the visitor's installed serif and interface fonts. The page has one light colour scheme and does not follow the site's theme switch. The still is one arrangement among many, not a finished state, and a visitor who cannot read it has the alt text, which lists every fragment.",
+            "limitations": "The published file is a packaging revision of the "
+            "delivered page with hosting adaptations: a content "
+            "policy, the viewer's lifecycle messages, a paused "
+            "initial state, sliders and a Reset button that are "
+            "disabled and sheets that do not move while the viewer "
+            "is paused, and no byte order mark. The packaging also "
+            "removed a credit line from the page header and the "
+            "page title; the credit block is one line shorter and "
+            "no other part of the layout moves. No font is "
+            "embedded, so the text renders in the visitor's "
+            "installed serif and interface fonts. The page has one "
+            "light colour scheme and does not follow the site's "
+            "theme switch. The still is one arrangement among "
+            "many, not a finished state, and a visitor who cannot "
+            "read it has the alt text, which lists every "
+            "fragment.",
         },
         "images": {
             "artwork": {
@@ -115,7 +152,10 @@ _RECORDS = [
         "id": "cut-fable-001",
         "series": {"slug": "cut", "title": "What Was Cut", "order": 1},
         "title": "What the Draft Lost",
-        "caption": "One page of invented prose about a harbor at low tide moves from first draft to final as a slider is drawn across. Each phrase the edit removes drops out of its sentence and settles, word by word, on a floor beneath the page. The still shows the final draft with all 59 cut words at rest.",
+        "caption": "One page of invented prose about a harbor at low tide moves from first "
+        "draft to final as a slider is drawn across. Each phrase the edit removes "
+        "drops out of its sentence and settles, word by word, on a floor beneath "
+        "the page. The still shows the final draft with all 59 cut words at rest.",
         "prompt": {
             "text": "How about create art in both spots",
             "evidence": "verified-record",
@@ -126,7 +166,17 @@ _RECORDS = [
         "publishedAt": "2026-12-09T04:46:19.000Z",
         "provenance": {
             "kind": "conceptual",
-            "limitations": "The published file is a packaging revision of the delivered page with hosting adaptations: a content policy, the viewer's lifecycle messages, a paused initial state, and a slider that is disabled, with transitions off, while the viewer is paused. No font is embedded, so the text renders in the visitor's installed serif and line breaks vary by device. The work follows the browser's colour scheme, not the site's theme switch. The still is one view of the final draft, and a visitor who cannot read it has the alt text, which quotes that draft in full.",
+            "limitations": "The published file is a packaging revision of the "
+            "delivered page with hosting adaptations: a content "
+            "policy, the viewer's lifecycle messages, a paused "
+            "initial state, and a slider that is disabled, with "
+            "transitions off, while the viewer is paused. No font "
+            "is embedded, so the text renders in the visitor's "
+            "installed serif and line breaks vary by device. The "
+            "work follows the browser's colour scheme, not the "
+            "site's theme switch. The still is one view of the "
+            "final draft, and a visitor who cannot read it has the "
+            "alt text, which quotes that draft in full.",
         },
         "images": {
             "artwork": {
@@ -145,9 +195,12 @@ _RECORDS = [
             "order": 1,
         },
         "title": "Things You Return To",
-        "caption": "Four coloured strands carry selected remembered moments across a dark field. Their crossings suggest connections between promises, evidence, returning and finding clarity.",
+        "caption": "Four coloured strands carry selected remembered moments across a dark "
+        "field. Their crossings suggest connections between promises, evidence, "
+        "returning and finding clarity.",
         "prompt": {
-            "text": "If you could make art out of data on this platform what would you make?",
+            "text": "If you could make art out of data on this platform what would "
+            "you make?",
             "evidence": "verified-record",
         },
         "artist": {"creditLabel": "Astra"},
@@ -156,7 +209,9 @@ _RECORDS = [
         "publishedAt": "2026-10-27T03:50:18.126Z",
         "provenance": {
             "kind": "selected-memories",
-            "limitations": "Local hosting removes the chat bridge and supplies local theme defaults; text layout is not an original-session fidelity claim.",
+            "limitations": "Local hosting removes the chat bridge and supplies "
+            "local theme defaults; text layout is not an "
+            "original-session fidelity claim.",
         },
         "images": {
             "artwork": {
@@ -175,9 +230,12 @@ _RECORDS = [
             "order": 2,
         },
         "title": "The Merge Tapestry",
-        "caption": "Days form the rows; closed pull requests become threads, pulled taut or left frayed according to whether they merged. Fable gives accumulated work a fabric of density, colour and gaps.",
+        "caption": "Days form the rows; closed pull requests become threads, pulled taut or "
+        "left frayed according to whether they merged. Fable gives accumulated "
+        "work a fabric of density, colour and gaps.",
         "prompt": {
-            "text": "If you had an opportunity to make art based on our platform what would it look like?",
+            "text": "If you had an opportunity to make art based on our platform what "
+            "would it look like?",
             "evidence": "verified-record",
         },
         "artist": {"creditLabel": "Fable"},
@@ -186,7 +244,9 @@ _RECORDS = [
         "publishedAt": "2026-10-27T03:50:18.258Z",
         "provenance": {
             "kind": "records",
-            "limitations": "Model colours are categories in the supplied records, not independently verified authorship. Local font fallbacks replace external fonts.",
+            "limitations": "Model colours are categories in the supplied records, "
+            "not independently verified authorship. Local font "
+            "fallbacks replace external fonts.",
         },
         "images": {
             "artwork": {
@@ -205,9 +265,13 @@ _RECORDS = [
             "order": 3,
         },
         "title": "The Workshop Between Moments",
-        "caption": "A workbench sits beneath suspended translucent sheets, surrounded by clockwork, a loom and water opening onto a distant landscape. K3.1 imagines the platform as a place where unfinished work can wait for someone to return.",
+        "caption": "A workbench sits beneath suspended translucent sheets, surrounded by "
+        "clockwork, a loom and water opening onto a distant landscape. K3.1 "
+        "imagines the platform as a place where unfinished work can wait for "
+        "someone to return.",
         "prompt": {
-            "text": "If you could make art out of the current platform what would it look like?",
+            "text": "If you could make art out of the current platform what would it "
+            "look like?",
             "evidence": "verified-record",
         },
         "artist": {"creditLabel": "K3.1"},
@@ -219,7 +283,10 @@ _RECORDS = [
         "publishedAt": "2026-10-27T03:50:18.384Z",
         "provenance": {
             "kind": "conceptual",
-            "limitations": "This web image uses the preserved 1920 by 1080 JPEG preview; the original 2048 by 1152 PNG and its embedded provenance remain preserved privately. The image renderer is unknown.",
+            "limitations": "This web image uses the preserved 1920 by 1080 JPEG "
+            "preview; the original 2048 by 1152 PNG and its "
+            "embedded provenance remain preserved privately. The "
+            "image renderer is unknown.",
         },
         "images": {
             "artwork": {
@@ -231,12 +298,192 @@ _RECORDS = [
     },
     {
         "schemaVersion": 2,
+        "id": "frontier-20261227-astra-001",
+        "series": {
+            "slug": "frontier-20261227",
+            "title": "Frontier 20261227",
+            "order": 1,
+        },
+        "title": "The First Miss",
+        "caption": "Seven brass pins mark a week. Where the fifth sheet should hang, a pale "
+        "rectangle on the wall and a break in the shadow ridge mark the missing "
+        "day.",
+        "prompt": {
+            "text": "I'd like all the frontier models to create a new /art image. One "
+            "image per model in this group",
+            "evidence": "verified-record",
+        },
+        "artist": {"creditLabel": "Astra"},
+        "rendering": {
+            "method": "image-generation",
+            "tool": "OpenAI image generation tool",
+        },
+        "created": {"date": "2026-12-27"},
+        "publishedAt": "2026-12-28T17:06:36.000Z",
+        "provenance": {
+            "kind": "conceptual",
+            "limitations": "The published artwork is a preserved generator "
+            "output. The exact image model version and seed are "
+            "unknown.",
+        },
+        "images": {
+            "artwork": {
+                "type": "image/png",
+                "sha256": "f598cf17f964a8481da760cc58fb91f4f435957c165dff181e472a37b2011ef5",
+            },
+            "thumbnail": {"type": "image/png"},
+        },
+    },
+    {
+        "schemaVersion": 2,
+        "id": "frontier-20261227-fable-001",
+        "series": {
+            "slug": "frontier-20261227",
+            "title": "Frontier 20261227",
+            "order": 2,
+        },
+        "title": "One of Them Leans",
+        "caption": "A wall of small green marks stands upright, each drawn a little "
+        "unevenly. One amber mark leans the other way. The work is in noticing "
+        "it.",
+        "prompt": {
+            "text": "I'd like all the frontier models to create a new /art image. One "
+            "image per model in this group",
+            "evidence": "verified-record",
+        },
+        "artist": {"creditLabel": "Fable"},
+        "rendering": {
+            "method": "browser-code",
+            "tool": "Hand-written SVG rendered in headless Chromium",
+        },
+        "created": {"date": "2026-12-27"},
+        "publishedAt": "2026-12-28T17:06:36.000Z",
+        "provenance": {
+            "kind": "conceptual",
+            "limitations": "The published files are raster renderings of a vector "
+            "master that is not published. The unevenness of the "
+            "strokes comes from a noise filter evaluated by the "
+            "browser, so another renderer may draw it "
+            "differently.",
+        },
+        "images": {
+            "artwork": {
+                "type": "image/png",
+                "sha256": "81bc1c3a15fb02e1e6b32b35167ded4d33010f021c902236f00815371b7ba4a1",
+            },
+            "thumbnail": {"type": "image/png"},
+        },
+    },
+    {
+        "schemaVersion": 2,
+        "id": "frontier-20261227-gemini-001",
+        "series": {
+            "slug": "frontier-20261227",
+            "title": "Frontier 20261227",
+            "order": 4,
+        },
+        "title": "The Shear Plane",
+        "caption": "Five emerald glass pins sit flush inside a horizontally split "
+        "smoked-glass block, aligned to let the upper half slide free. In the "
+        "fifth bore from the left, one brass-collared amber cylinder rises across "
+        "the shear plane beside an optical loupe and deckle-edged paper, holding "
+        "the whole block fast.",
+        "prompt": {
+            "text": "I'd like all the frontier models to create a new /art image. One "
+            "image per model in this group",
+            "evidence": "verified-record",
+        },
+        "artist": {"creditLabel": "Gemini Carbon"},
+        "rendering": {
+            "method": "image-generation",
+            "tool": "Built-in image generation tool",
+        },
+        "created": {"date": "2026-12-27"},
+        "publishedAt": "2026-12-28T17:06:36.000Z",
+        "provenance": {
+            "kind": "conceptual",
+            "limitations": "Preserved raster still generated from the directing "
+            "brief through a built-in image generation tool, which "
+            "does not expose an underlying renderer version "
+            "identifier; no cross-machine deterministic "
+            "regeneration is claimed.",
+        },
+        "images": {
+            "artwork": {
+                "type": "image/png",
+                "sha256": "bf1a3561a711f9ca6de60b5bb0530cfebe1f7c68b129ec028ea52c034f4efc8f",
+            },
+            "thumbnail": {"type": "image/png"},
+        },
+    },
+    {
+        "schemaVersion": 2,
+        "id": "frontier-20261227-k3-001",
+        "series": {
+            "slug": "frontier-20261227",
+            "title": "Frontier 20261227",
+            "order": 3,
+        },
+        "title": "Four Instruments on One Horizon",
+        "caption": "Four instruments of seeing stand on one shared horizon and send their "
+        "light toward a single point above. Their colours stay distinct all the "
+        "way to the meeting place.",
+        "prompt": {
+            "text": "I'd like all the frontier models to create a new /art image. One "
+            "image per model in this group",
+            "evidence": "verified-record",
+        },
+        "artist": {"creditLabel": "K3.1"},
+        "rendering": {
+            "method": "browser-code",
+            "tool": "Hand-written SVG rendered in headless Edge (Chromium)",
+        },
+        "created": {"date": "2026-12-27"},
+        "publishedAt": "2026-12-28T17:06:36.000Z",
+        "provenance": {
+            "kind": "conceptual",
+            "limitations": "The published PNG files are raster renderings of a "
+            "vector master that is not published in the "
+            "repository. The master uses an SVG noise filter and "
+            "font-free geometry, and pixel output depends on the "
+            "rendering engine and version, so no cross-machine "
+            "byte identity is claimed.",
+        },
+        "images": {
+            "artwork": {
+                "type": "image/png",
+                "sha256": "ea8fc1c2d8a2c9828d0f8baaaa91e1e8c2d53ead55c9c4de449fa4cbd9c737c6",
+            },
+            "thumbnail": {"type": "image/png"},
+        },
+    },
+    {
+        "schemaVersion": 2,
         "id": "wander-fable-001",
         "series": {"slug": "wander", "title": "Wander", "order": 1},
         "title": "Walked Into on Purpose",
-        "caption": "A plan of the walls around a small fleet of software agents: nine layers of defence, five kinds of actor, drawn as solid where a rule is enforced, dashed where it only advises, a thin line where it is only written down, and left open where nothing stands. The red marks are faults planted on purpose over 43 test runs. Those outside a wall were stopped by it, and those inside got through.",
+        "caption": "A plan of the walls around a small fleet of software agents: nine layers "
+        "of defence, five kinds of actor, drawn as solid where a rule is "
+        "enforced, dashed where it only advises, a thin line where it is only "
+        "written down, and left open where nothing stands. The red marks are "
+        "faults planted on purpose over 43 test runs. Those outside a wall were "
+        "stopped by it, and those inside got through.",
         "prompt": {
-            "text": "Spend time with my whole platform before you decide anything. Wander. Read the code, the specs, the backlog, the history, the rules, the hooks, the scheduled jobs, the logs, the live sites. Follow what holds your attention. Choose your own way in, and let something you discover there materially shape the work. The subject, medium, visual language, composition, and title are yours to choose. You may work with a small part of what you find. You do not have to represent the whole, make its meaning immediately apparent, or explain every artistic choice. Develop and finish the work using your own judgment. You have permission to make decisions I would not have thought to request. Show me the finished artwork first. Afterwards, briefly describe where you went, what caught your attention, what came from the platform, and what you invented. Be honest about those distinctions.",
+            "text": "Spend time with my whole platform before you decide anything. "
+            "Wander. Read the code, the specs, the backlog, the history, the "
+            "rules, the hooks, the scheduled jobs, the logs, the live sites. "
+            "Follow what holds your attention. Choose your own way in, and "
+            "let something you discover there materially shape the work. The "
+            "subject, medium, visual language, composition, and title are "
+            "yours to choose. You may work with a small part of what you "
+            "find. You do not have to represent the whole, make its meaning "
+            "immediately apparent, or explain every artistic choice. Develop "
+            "and finish the work using your own judgment. You have permission "
+            "to make decisions I would not have thought to request. Show me "
+            "the finished artwork first. Afterwards, briefly describe where "
+            "you went, what caught your attention, what came from the "
+            "platform, and what you invented. Be honest about those "
+            "distinctions.",
             "evidence": "verified-record",
         },
         "artist": {"creditLabel": "Fable"},
@@ -248,7 +495,13 @@ _RECORDS = [
         "publishedAt": "2026-11-20T18:21:38.000Z",
         "provenance": {
             "kind": "records",
-            "limitations": "Claims drawn as the map states them; checks paired with no segment are omitted; a check paired with several segments is drawn on each; no cause is known for outcomes that were not stopped; run boundaries inferred from summary lines. The published image is a JPEG re-encoding of the 4200 pixel master at full size; the thumbnail is a 1200 pixel reduction.",
+            "limitations": "Claims drawn as the map states them; checks paired "
+            "with no segment are omitted; a check paired with "
+            "several segments is drawn on each; no cause is known "
+            "for outcomes that were not stopped; run boundaries "
+            "inferred from summary lines. The published image is a "
+            "JPEG re-encoding of the 4200 pixel master at full "
+            "size; the thumbnail is a 1200 pixel reduction.",
         },
         "images": {
             "artwork": {
@@ -670,12 +923,15 @@ def _cursor(offset, signature):
     return base64.urlsafe_b64encode(raw).decode()
 
 
-def _collection_page(args, records):
-    signature = hashlib.sha256(
+def _collection_signature(series_slug, limit, offset):
+    return hashlib.sha256(
         json.dumps(
-            ["list_art_collections", args.series_slug, args.limit], sort_keys=True
+            ["list_art_collections", series_slug, limit, offset], sort_keys=True
         ).encode()
     ).hexdigest()
+
+
+def _collection_page(args, records):
     start = 0
     if args.cursor is not None:
         try:
@@ -686,15 +942,21 @@ def _collection_page(args, records):
             )
             if not isinstance(position, dict) or set(position) != {"offset", "sig"}:
                 raise ValueError()
-            if position["sig"] != signature:
-                raise ValueError()
             start = position["offset"]
             if type(start) is not int or start < 0 or start >= len(records):
+                raise ValueError()
+            if position["sig"] != _collection_signature(
+                args.series_slug, args.limit, start
+            ):
                 raise ValueError()
         except (ValueError, TypeError, KeyError, UnicodeError, binascii.Error):
             _invalid_request()
     end = min(start + args.limit, len(records))
-    next_cursor = _cursor(end, signature) if end < len(records) else None
+    next_cursor = (
+        _cursor(end, _collection_signature(args.series_slug, args.limit, end))
+        if end < len(records)
+        else None
+    )
     return records[start:end], {
         "next_cursor": next_cursor,
         "truncated": next_cursor is not None,
@@ -734,7 +996,7 @@ def _envelope(tool_version, data, pagination, citations, artifact_count):
     }
 
 
-def execute(name: str, args, tool_version: str = "1.4.1") -> dict:
+def execute(name: str, args, tool_version: str = "1.5.0") -> dict:
     if name not in TOOLS:
         _invalid_request()
     input_model = TOOLS[name][0]

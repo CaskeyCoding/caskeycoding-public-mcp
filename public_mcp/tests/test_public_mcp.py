@@ -27,7 +27,9 @@ from public_mcp.registry import (
     REGISTRY,
     UNRELEASED_TOOL_MODULES,
     VERSION,
+    find_tool_module,
     generated_catalog,
+    invoke_tool_module,
 )
 from public_mcp.server import PublicServer
 
@@ -135,7 +137,17 @@ class ContractTests(unittest.TestCase):
                             name, validated_args, VERSION, source_ip="192.0.2.7"
                         )
                     else:
-                        valid = released.execute(name, validated_args)
+                        module = find_tool_module(name)
+                        if module is None:
+                            valid = released.execute(name, validated_args)
+                        else:
+                            valid = invoke_tool_module(
+                                module,
+                                name,
+                                validated_args,
+                                VERSION,
+                                corpus=released,
+                            )
                     contract.validate_python(valid, strict=True)
                     schema = {"type": "object", **contract.json_schema()}
                     validator = Draft202012Validator(schema)
@@ -159,7 +171,12 @@ class ContractTests(unittest.TestCase):
                     elif name in contact.TOOLS:
                         target = (contact, "execute")
                     else:
-                        target = (released, "execute")
+                        module = find_tool_module(name)
+                        target = (
+                            (module, "execute")
+                            if module is not None
+                            else (released, "execute")
+                        )
                     for bad in (extra, wrong, mismatch):
                         with self.assertRaises(ValidationError):
                             contract.validate_python(bad, strict=True)
@@ -228,7 +245,7 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(
             (len(INVENTORY), len(HELD_INITIAL), len(NEXT), len(LATER)), (52, 7, 13, 4)
         )
-        self.assertEqual(len(UNRELEASED_TOOL_MODULES), 7)
+        self.assertEqual(len(UNRELEASED_TOOL_MODULES), 0)
         self.assertEqual(
             set(REGISTRY),
             {
@@ -246,6 +263,20 @@ class ContractTests(unittest.TestCase):
                 "calculate_shannon_entropy",
                 "get_contact_info",
                 "send_contact_message",
+                "list_art_collections",
+                "get_artwork_provenance",
+                "list_blueprints",
+                "get_blueprint",
+                "get_public_changes",
+                "lint_test_diff_axioms",
+                "check_proof_pair",
+                "find_public_evidence",
+                "verify_citation",
+                "list_lab_recipes",
+                "get_lab_recipe",
+                "inspect_lab_fault_matrix",
+                "search_public_labs",
+                "get_public_lab",
             },
         )
         for tool in generated_catalog()["tools"]:

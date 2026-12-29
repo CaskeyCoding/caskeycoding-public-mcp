@@ -1120,7 +1120,7 @@ def test_openapi_endpoint_lists_13_read_only_tools_and_excludes_contact_send():
     assert spec["openapi"] == "3.1.0"
     assert spec["info"]["version"] == registry.VERSION
     assert spec["info"]["x-registry-hash"] == registry.catalog_hash()
-    assert len(spec["paths"]) == 13
+    assert len(spec["paths"]) == 27
     assert "/tools/send_contact_message" not in spec["paths"]
     assert "/tools/get_contact_info" in spec["paths"]
     assert "/tools/list_equations" in spec["paths"]

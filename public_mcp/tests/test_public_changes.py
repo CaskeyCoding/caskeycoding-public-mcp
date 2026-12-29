@@ -12,8 +12,8 @@ from public_mcp import changes, registry
 from public_mcp.content import InvalidRequest
 from public_mcp.models import result_contract
 
-EXPECTED_HASH = "fdd9733c88ee408b6826a4fb3151640f94a154597152714bc55c81c21f19d9c2"
-LATEST_NOW = datetime(2026, 12, 21, tzinfo=UTC)
+EXPECTED_HASH = "5ec97e2b1ee53e3e735cc31b37e8f734d5eff9ed75eaf9087d62e514a836adf1"
+LATEST_NOW = datetime(2026, 12, 28, tzinfo=UTC)
 
 
 @pytest.fixture(autouse=True)
@@ -83,22 +83,39 @@ def test_seed_snapshots_match_verified_public_history():
         "2026-12-14T00:52:07Z",
         "2026-12-19T20:03:53Z",
         "2026-12-20T22:51:16Z",
+        "2026-12-28T13:45:23Z",
     ]
-    assert [len(seed[2]) for seed in changes._SEED_SNAPSHOTS] == [104, 106, 106]
+    assert [len(seed[2]) for seed in changes._SEED_SNAPSHOTS] == [104, 106, 106, 150]
     assert [changes._ledger_sha256(seed[2]) for seed in changes._SEED_SNAPSHOTS] == [
         "fde12e7b5c2c8dbef5b61611e9fc6e52166fcdf0fb9dbb219f6aa4abcb491f6d",
         "d204a70a6babea9a4c907dd0668b37d74ca7a65dc0576bda6eea5e4b596999e2",
         "b3654069faa8bc6c1cd664d4b06e92f96e58870b0beff0e04651b12cc1965203",
+        "982d86b284704c783b0ca97ed9f5f97225a80e6cd9dcf14e67ad3bed9ceb6ec9",
     ]
     for _snapshot_at, _commit, entries in changes._SEED_SNAPSHOTS:
         for content_id, row in entries.items():
             assert re.fullmatch(r"[a-z0-9][a-z0-9-]{0,119}", content_id)
             assert row["id"] == content_id
-            assert row["kind"] in {"article", "case-study", "dataset", "methodology"}
+            assert row["kind"] in {
+                "article",
+                "case-study",
+                "dataset",
+                "methodology",
+                "lab",
+                "art",
+            }
             assert re.fullmatch(r"[0-9a-f]{64}", row["content_sha256"])
     latest = changes._SEED_SNAPSHOTS[-1][2]
     assert sum(row["kind"] == "case-study" for row in latest.values()) == 13
-    assert {"public-mcp", "public-mcp-methodology", "pokemon-vs-market"} <= set(latest)
+    assert sum(row["kind"] == "lab" for row in latest.values()) == 30
+    assert sum(row["kind"] == "art" for row in latest.values()) == 12
+    assert {
+        "public-mcp",
+        "public-mcp-methodology",
+        "pokemon-vs-market",
+        "lab-six-rounds",
+        "art-frontier-20261227-k3-001",
+    } <= set(latest)
 
 
 def test_real_historical_delta_has_inline_expected_ids_and_citations():
@@ -107,7 +124,7 @@ def test_real_historical_delta_has_inline_expected_ids_and_citations():
     assert raw["status"] == "ok"
     assert data["resync_required"] is False
     assert data["previous_snapshot_at"] == "2026-12-14T00:52:07Z"
-    assert data["current_snapshot_at"] == "2026-12-20T22:51:16Z"
+    assert data["current_snapshot_at"] == "2026-12-28T13:45:23Z"
     by_id = {row["content_id"]: row for row in data["changes"]}
     assert (
         by_id["spec-driven-folder-structure-keeping-it-trustworthy"]["change_kind"]
@@ -116,7 +133,10 @@ def test_real_historical_delta_has_inline_expected_ids_and_citations():
     assert by_id["spec-driven-folder-structure-the-work-side"]["change_kind"] == "added"
     assert by_id["an-empty-edgar-result-has-three-meanings"]["change_kind"] == "revised"
     assert by_id["a-market-workstation-in-one-file"]["change_kind"] == "revised"
-    assert len(data["changes"]) == 69
+    assert len(data["changes"]) == 139
+    assert by_id["public-mcp"]["change_kind"] == "revised"
+    assert by_id["lab-six-rounds"]["change_kind"] == "added"
+    assert by_id["art-frontier-20261227-k3-001"]["change_kind"] == "added"
     assert data["next_cursor"] == raw["pagination"]["next_cursor"]
     assert raw["pagination"]["count"] == len(data["changes"])
     assert raw["pagination"]["total_count"] == len(data["changes"])
@@ -136,8 +156,8 @@ def test_latest_cursor_replays_as_empty_delta():
         "resync_required": False,
         "changes": [],
         "next_cursor": cursor,
-        "current_snapshot_at": "2026-12-20T22:51:16Z",
-        "previous_snapshot_at": "2026-12-20T22:51:16Z",
+        "current_snapshot_at": "2026-12-28T13:45:23Z",
+        "previous_snapshot_at": "2026-12-28T13:45:23Z",
     }
     assert replay["pagination"] == {
         "next_cursor": cursor,
@@ -396,6 +416,111 @@ def test_diff_row_cap_reports_truncation(monkeypatch):
     assert raw["pagination"]["count"] == 500
     assert raw["pagination"]["total_count"] == 501
 
+    second = execute(
+        {"since_cursor": raw["pagination"]["next_cursor"]},
+        now=datetime(2026, 12, 3, tzinfo=UTC),
+    )
+    assert len(second["data"]["changes"]) == 1
+    assert second["pagination"]["truncated"] is False
+    recovered = {row["content_id"] for row in raw["data"]["changes"]}
+    recovered.update(row["content_id"] for row in second["data"]["changes"])
+    assert recovered == set(current)
+
+    replay = execute(
+        {"since_cursor": second["pagination"]["next_cursor"]},
+        now=datetime(2026, 12, 3, tzinfo=UTC),
+    )
+    assert replay["data"]["resync_required"] is False
+    assert replay["data"]["changes"] == []
+    assert replay["pagination"]["truncated"] is False
+
+    appended = dict(changes.SNAPSHOTS)
+    appended["2026-12-03T00:00:00Z"] = {
+        "snapshot_at": "2026-12-03T00:00:00Z",
+        "source_commit": "1" * 40,
+        "entries": {**current, "item-new": compact_row("item-new")},
+    }
+    appended["2026-12-03T00:00:00Z"]["ledger_sha256"] = changes._ledger_sha256(
+        appended["2026-12-03T00:00:00Z"]["entries"]
+    )
+    monkeypatch.setattr(changes, "SNAPSHOTS", appended)
+    new_delta = execute(
+        {"since_cursor": second["pagination"]["next_cursor"]},
+        now=datetime(2026, 12, 3, tzinfo=UTC),
+    )
+    assert new_delta["data"]["changes"] == [
+        {
+            "content_id": "item-new",
+            "change_kind": "added",
+            "artifact_kind": "article",
+            "title": "Item New",
+            "url": "https://caskeycoding.com/lab/example-item-new",
+            "published_at": "2026-01-02T00:00:00Z",
+        }
+    ]
+
+
+def test_multi_page_change_deltas_are_lossless_and_offset_bound(monkeypatch):
+    current = {
+        f"item-{index:04d}": compact_row(
+            f"item-{index:04d}", kind="lab" if index % 2 else "article"
+        )
+        for index in range(1250)
+    }
+    install_snapshots(monkeypatch, {}, current)
+    moment = datetime(2026, 12, 3, tzinfo=UTC)
+    pages = []
+    cursor = None
+    while True:
+        payload = {} if cursor is None else {"since_cursor": cursor}
+        page = execute(payload, now=moment)
+        pages.append(page)
+        cursor = page["pagination"]["next_cursor"]
+        if not page["pagination"]["truncated"]:
+            break
+    assert [len(page["data"]["changes"]) for page in pages] == [500, 500, 250]
+    recovered = [row for page in pages for row in page["data"]["changes"]]
+    assert len({row["content_id"] for row in recovered}) == 1250
+    assert {row["content_id"] for row in recovered} == set(current)
+    replay = execute({"since_cursor": cursor}, now=moment)
+    assert replay["data"]["changes"] == []
+
+    position = json.loads(
+        base64.urlsafe_b64decode(pages[0]["pagination"]["next_cursor"].encode())
+    )
+    position["offset"] = 501
+    with pytest.raises(InvalidRequest):
+        execute({"since_cursor": encode_payload(position)}, now=moment)
+
+
+def test_kind_filtered_change_delta_continues_without_loss(monkeypatch):
+    current = {
+        f"item-{index:04d}": compact_row(
+            f"item-{index:04d}", kind="lab" if index % 2 else "article"
+        )
+        for index in range(1250)
+    }
+    install_snapshots(monkeypatch, {}, current)
+    moment = datetime(2026, 12, 3, tzinfo=UTC)
+    rows = []
+    cursor = None
+    while True:
+        payload = {"kind": "lab"}
+        if cursor is not None:
+            payload["since_cursor"] = cursor
+        page = execute(payload, now=moment)
+        rows.extend(page["data"]["changes"])
+        cursor = page["pagination"]["next_cursor"]
+        if not page["pagination"]["truncated"]:
+            break
+    assert len(rows) == 625
+    assert len({row["content_id"] for row in rows}) == 625
+    assert all(row["artifact_kind"] == "lab" for row in rows)
+    assert (
+        execute({"kind": "lab", "since_cursor": cursor}, now=moment)["data"]["changes"]
+        == []
+    )
+
 
 def test_module_contract_and_public_registry_invariance():
     assert set(changes.TOOLS) == {"get_public_changes"}
@@ -420,12 +545,12 @@ def test_module_contract_and_public_registry_invariance():
         result_model.model_validate(raw, strict=True).model_dump()
         result_contract(result_model).validate_python(raw, strict=True).model_dump()
         assert len(json.dumps(raw, allow_nan=False).encode("utf-8")) < 480_000
-        assert name not in registry.REGISTRY
+        assert name in registry.REGISTRY
     signature = inspect.signature(changes.execute)
     assert list(signature.parameters) == ["name", "args", "tool_version", "now"]
     assert signature.parameters["now"].kind is inspect.Parameter.KEYWORD_ONLY
-    assert signature.parameters["tool_version"].default == "1.4.1"
-    assert registry.VERSION == "1.4.1"
+    assert signature.parameters["tool_version"].default == "1.5.0"
+    assert registry.VERSION == "1.5.0"
     assert registry.catalog_hash() == EXPECTED_HASH
     checked_in = json.loads(
         (Path(__file__).parents[1] / "generated" / "catalog.json").read_text(

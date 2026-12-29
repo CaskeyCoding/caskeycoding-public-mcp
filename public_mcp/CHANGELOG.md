@@ -1,5 +1,13 @@
 # Public MCP changelog
 
+## 1.5.0 (2026-12-28)
+
+- Promoted 14 read-only catalog tools across art provenance, public architecture blueprints, retained catalog changes, test-diff and proof-pair checks, passage evidence and citation verification, lab recipes and fault matrices, and public lab discovery, bringing the released surface to 28 MCP tools and 27 read-only REST/OpenAPI tools.
+- Integrated 30 public interactive labs into `list_public_artifacts`, `search_public_content`, and `get_public_content` with additive `CatalogKind` contracts and `lab-<lab_id>` IDs while preserving article-only filters, cursor integrity, and held-content exclusions. `send_contact_message` remains MCP-only and is excluded from the REST bridge.
+- Refreshed art provenance to 12 active works in five collections and expanded retained public changes to a 150-entry December 28 snapshot with four verified historical baselines.
+- Refreshed the published Signal Atlas bundle to `as_of` 2026-12-22 with 129 series and 10 held IDs omitted, moved the failure boundary to 2027-01-18, and selected a new unheld readback pair; the three Atlas tools remain unreleased.
+- Updated source-clearance documentation, privacy copy, usage telemetry enums, server metadata, generated catalog/reference artifacts, and the public mirror surface for the 1.5.0 release.
+
 ## 1.4.1 (2026-12-21)
 
 - Fast-pathed JSON-RPC `ping` and `notifications/initialized` in `public_mcp/handler.py` directly after HTTP enabled/host/origin/path/body-size/POST, header, and JSON-RPC 2.0 envelope validation, avoiding DynamoDB rate-limit roundtrips, ASGI/Mangum lifecycle setup, and content-bundle loading while preserving `cache-control: no-store` and exact MCP response shapes.

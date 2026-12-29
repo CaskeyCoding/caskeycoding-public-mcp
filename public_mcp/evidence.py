@@ -373,7 +373,7 @@ def verify_quote_in_corpus(
     return _unverified()
 
 
-def execute(name: str, args, tool_version: str = "1.4.1", *, corpus=None) -> dict:
+def execute(name: str, args, tool_version: str = "1.5.0", *, corpus=None) -> dict:
     if name not in TOOLS:
         from .content import InvalidRequest
 

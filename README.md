@@ -64,17 +64,36 @@ Add to `.vscode/mcp.json`:
 }
 ```
 
-## Tools (14 released)
+## Tools (28 released)
 
 ### Published content & documentation (5 tools)
 
 | Tool | Description |
 | --- | --- |
-| `list_public_artifacts` | List every published post and case study on caskeycoding.com plus selected owner guides; filter by `kind` or sort newest first with `sort="published_desc"`. |
-| `search_public_content` | BM25-ranked search across published posts, case studies, and owner guides with canonical links and word-boundary prose excerpts. |
-| `get_public_content` | Read bounded sections (or a single section via `section_id`) of a published post, case study, or owner guide. |
+| `list_public_artifacts` | List every published post, case study, and public interactive lab plus selected owner guides; filter by `kind` or sort newest first with `sort="published_desc"`. |
+| `search_public_content` | Ranked search across published posts, case studies, public interactive labs, and owner guides with canonical links and prose excerpts. |
+| `get_public_content` | Read bounded sections (or a single section via `section_id`) of a published post, case study, public interactive lab, or owner guide. |
 | `get_dataset_info` | Read owner-authored dataset definitions and field schemas (`metadata_only_held`; held provider values are unavailable). |
 | `get_methodology` | Read an owner-authored educational methodology with canonical link and structured sections. |
+
+### Public catalog, labs, and engineering evidence (14 tools)
+
+| Tool | Description |
+| --- | --- |
+| `list_art_collections` | List public art series with active and withdrawn work counts. |
+| `get_artwork_provenance` | Read canonical public provenance for one artwork ID. |
+| `list_blueprints` | List curated architecture excerpts from public MIT-licensed repositories. |
+| `get_blueprint` | Read one curated public architecture blueprint. |
+| `get_public_changes` | Compare retained public catalog snapshots with filterable, cursor-bound deltas. |
+| `lint_test_diff_axioms` | Run deterministic static checks over a caller-supplied test diff without executing it. |
+| `check_proof_pair` | Check caller-declared positive and negative proof-pair completeness flags. |
+| `find_public_evidence` | Find bounded supporting passages in the pinned public corpus. |
+| `verify_citation` | Verify an exact or whitespace-normalized quote against one canonical public artifact. |
+| `list_lab_recipes` | List curated recipes for public interactive labs. |
+| `get_lab_recipe` | Read curated recipes for one public lab. |
+| `inspect_lab_fault_matrix` | Inspect static, source-reviewed fault expectations for a public lab. |
+| `search_public_labs` | Search public interactive lab metadata from the pinned public manifest. |
+| `get_public_lab` | Look up one public lab by exact normalized title. |
 
 ### Textbook math & deterministic calculators (7 tools)
 
@@ -98,7 +117,7 @@ Add to `.vscode/mcp.json`:
 ## Directory Listings
 
 - **mcptry:** [mcptry.com/servers/com.caskeycoding/public-mcp](https://mcptry.com/servers/com.caskeycoding/public-mcp) (live uptime and scoring checks)
-- **Glama server directory:** [glama.ai/mcp/servers/CaskeyCoding/caskeycoding-public-mcp](https://glama.ai/mcp/servers/CaskeyCoding/caskeycoding-public-mcp) (browse the 14 tools, check the score, and test online with Glama's MCP Inspector)
+- **Glama server directory:** [glama.ai/mcp/servers/CaskeyCoding/caskeycoding-public-mcp](https://glama.ai/mcp/servers/CaskeyCoding/caskeycoding-public-mcp) (browse the 28 tools, check the score, and test online with Glama's MCP Inspector)
 - **Glama connector listing:** [glama.ai/mcp/connectors/com.caskeycoding/public-mcp](https://glama.ai/mcp/connectors/com.caskeycoding/public-mcp) (hosted remote Streamable-HTTP connector listing)
 
 ## Running tests locally

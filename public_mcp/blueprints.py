@@ -782,9 +782,9 @@ def _invalid_request():
     raise InvalidRequest()
 
 
-def _signature(source_repo, limit):
+def _signature(source_repo, limit, offset):
     payload = json.dumps(
-        ["list_blueprints", source_repo, limit], sort_keys=True
+        ["list_blueprints", source_repo, limit, offset], sort_keys=True
     ).encode()
     return hashlib.sha256(payload).hexdigest()
 
@@ -799,10 +799,10 @@ def _offset(cursor, source_repo, limit, total):
         position = json.loads(decoded)
         if set(position) != {"offset", "sig"}:
             raise ValueError()
-        if position["sig"] != _signature(source_repo, limit):
-            raise ValueError()
         start = position["offset"]
         if type(start) is not int or start < 0 or not total or start >= total:
+            raise ValueError()
+        if position["sig"] != _signature(source_repo, limit, start):
             raise ValueError()
         return start
     except (
@@ -820,7 +820,7 @@ def _next_cursor(end, source_repo, limit, total):
     if end >= total:
         return None
     payload = json.dumps(
-        {"offset": end, "sig": _signature(source_repo, limit)}
+        {"offset": end, "sig": _signature(source_repo, limit, end)}
     ).encode()
     return base64.urlsafe_b64encode(payload).decode("ascii")
 
@@ -857,7 +857,7 @@ def _envelope(tool_version, sources, count, total_count, next_cursor=None):
     }
 
 
-def execute(name: str, args, tool_version: str = "1.4.1") -> dict:
+def execute(name: str, args, tool_version: str = "1.5.0") -> dict:
     if name == "list_blueprints":
         if isinstance(args, dict):
             args = ListBlueprintsInput.model_validate(args)

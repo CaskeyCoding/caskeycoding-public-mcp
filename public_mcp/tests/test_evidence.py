@@ -126,8 +126,8 @@ def test_tool_module_contract_and_examples(name, real_corpus):
     assert set(evidence.ANNOTATIONS) == set(evidence.TOOLS)
     assert evidence.TITLES[name]
     assert evidence.ANNOTATIONS[name] == EXPECTED_ANNOTATIONS
-    assert name not in registry.REGISTRY
-    assert name not in json.dumps(registry.generated_catalog())
+    assert name in registry.REGISTRY
+    assert name in json.dumps(registry.generated_catalog())
 
     args = input_model.model_validate(example, strict=True)
     raw = evidence.execute(name, args, corpus=real_corpus)
@@ -147,13 +147,13 @@ def test_execute_signature_and_registry_invariance():
         inspect.Parameter.POSITIONAL_OR_KEYWORD,
         inspect.Parameter.POSITIONAL_OR_KEYWORD,
     ]
-    assert parameters["tool_version"].default == "1.4.1"
+    assert parameters["tool_version"].default == "1.5.0"
     assert parameters["corpus"].kind is inspect.Parameter.KEYWORD_ONLY
     assert parameters["corpus"].default is None
-    assert registry.VERSION == "1.4.1"
+    assert registry.VERSION == "1.5.0"
     assert (
         registry.catalog_hash()
-        == "fdd9733c88ee408b6826a4fb3151640f94a154597152714bc55c81c21f19d9c2"
+        == "5ec97e2b1ee53e3e735cc31b37e8f734d5eff9ed75eaf9087d62e514a836adf1"
     )
 
 

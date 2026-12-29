@@ -38,8 +38,8 @@ LOGGER = logging.getLogger("public_mcp.metrics")
 SERVER_TITLE = "Caskey Coding Public MCP"
 SERVER_DESCRIPTION = (
     "Public MCP server for Eric Caskey's published engineering posts, case studies, "
-    "methodologies, dataset definitions, textbook math calculators, and contact tools "
-    "from caskeycoding.com."
+    "methodologies, dataset definitions, public labs, art provenance, architecture "
+    "blueprints, textbook math calculators, and contact tools from caskeycoding.com."
 )
 SERVER_INSTRUCTIONS = (
     "This server serves Eric Caskey's published engineering posts, case studies, "
@@ -48,6 +48,11 @@ SERVER_INSTRUCTIONS = (
     "Start with search_public_content or list_public_artifacts to discover artifact IDs "
     "(pass kind='dataset' or kind='methodology' to find dataset and methodology IDs), "
     "then read full text with get_public_content, get_dataset_info, or get_methodology. "
+    "Use list_art_collections and get_artwork_provenance for public art, list_blueprints "
+    "and get_blueprint for public architecture, get_public_changes for retained catalog "
+    "deltas, find_public_evidence and verify_citation for passage support, and "
+    "search_public_labs and get_public_lab for lab discovery. Lab recipe, fault-matrix, "
+    "test-diff, and proof-pair tools provide their bounded static checks. "
     "Use list_equations and get_equation to browse the five textbook formulas "
     "(Black-Scholes, implied volatility, GBM Monte Carlo, bootstrap CI, Shannon entropy) "
     "and call calculate_option_greeks, calculate_implied_volatility, simulate_drawdowns, "

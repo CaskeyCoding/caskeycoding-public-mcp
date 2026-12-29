@@ -1146,7 +1146,7 @@ def test_84_char_name_rejected_before_quota():
 def test_catalog_hash_preserved_on_v141():
     assert (
         catalog_hash()
-        == "fdd9733c88ee408b6826a4fb3151640f94a154597152714bc55c81c21f19d9c2"
+        == "5ec97e2b1ee53e3e735cc31b37e8f734d5eff9ed75eaf9087d62e514a836adf1"
     )
 
 

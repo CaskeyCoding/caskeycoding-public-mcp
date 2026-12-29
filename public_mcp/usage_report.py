@@ -38,9 +38,32 @@ TOOLS = (
     "calculate_shannon_entropy",
     "get_contact_info",
     "send_contact_message",
+    "list_art_collections",
+    "get_artwork_provenance",
+    "list_blueprints",
+    "get_blueprint",
+    "get_public_changes",
+    "lint_test_diff_axioms",
+    "check_proof_pair",
+    "find_public_evidence",
+    "verify_citation",
+    "list_lab_recipes",
+    "get_lab_recipe",
+    "inspect_lab_fault_matrix",
+    "search_public_labs",
+    "get_public_lab",
     "unknown",
 )
-ALLOWED_VERSIONS = ("1.0.0", "1.1.0", "1.1.1", "1.2.0", "1.3.0", "1.4.0", "1.4.1")
+ALLOWED_VERSIONS = (
+    "1.0.0",
+    "1.1.0",
+    "1.1.1",
+    "1.2.0",
+    "1.3.0",
+    "1.4.0",
+    "1.4.1",
+    "1.5.0",
+)
 CLASSES = ("external", "internal")
 COUNTS = (
     "requests",

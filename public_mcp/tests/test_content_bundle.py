@@ -1,3 +1,4 @@
+import base64
 import copy
 import json
 import re
@@ -8,8 +9,8 @@ from pathlib import Path
 import pytest
 
 import public_mcp.content as content_module
-from public_mcp import registry
-from public_mcp.content import Corpus
+from public_mcp import public_labs, registry
+from public_mcp.content import Corpus, InvalidRequest
 from public_mcp.models import Content, Dataset, Listing, Methodology, Search
 
 
@@ -261,8 +262,10 @@ class ContentBundleTests(unittest.TestCase):
         bundle_ids = [item["id"] for item in INLINE_BUNDLE["artifacts"]]
 
         listing = corpus.execute("list_public_artifacts", Listing(limit=50))
+        lab_ids = [f"lab-{row['lab_id']}" for row in public_labs._LABS]
         self.assertEqual(
-            [row["id"] for row in listing["data"]], approved_ids + bundle_ids
+            [row["id"] for row in listing["data"]],
+            approved_ids + bundle_ids + lab_ids,
         )
 
         content = corpus.execute(
@@ -418,7 +421,7 @@ class ContentBundleTests(unittest.TestCase):
         self.assertEqual(
             handwritten["coverage"]["basis"],
             "every published post and case study on caskeycoding.com at the "
-            "bundle snapshot, plus selected owner text",
+            "bundle snapshot, selected owner text, and public interactive labs",
         )
 
     def test_search_sources_only_contain_the_page_rows(self):
@@ -445,6 +448,46 @@ class ContentBundleTests(unittest.TestCase):
             [source["citation"] for source in second["sources"]],
             [second["data"][0]["url"]],
         )
+
+    def test_valid_offset_edits_are_rejected_in_all_content_modes(self):
+        corpus = _inline_corpus()
+
+        def edited(cursor):
+            payload = json.loads(base64.urlsafe_b64decode(cursor.encode()))
+            payload["offset"] = 2
+            return base64.urlsafe_b64encode(json.dumps(payload).encode()).decode()
+
+        listing = corpus.execute("list_public_artifacts", Listing(limit=1))
+        search = corpus.execute(
+            "search_public_content", Search(query="served bundle", limit=1)
+        )
+        content = corpus.execute(
+            "get_public_content", Content(content_id="public-mcp", limit=1)
+        )
+        for name, args in (
+            (
+                "list_public_artifacts",
+                Listing(limit=1, cursor=edited(listing["pagination"]["next_cursor"])),
+            ),
+            (
+                "search_public_content",
+                Search(
+                    query="served bundle",
+                    limit=1,
+                    cursor=edited(search["pagination"]["next_cursor"]),
+                ),
+            ),
+            (
+                "get_public_content",
+                Content(
+                    content_id="public-mcp",
+                    limit=1,
+                    cursor=edited(content["pagination"]["next_cursor"]),
+                ),
+            ),
+        ):
+            with self.assertRaises(InvalidRequest, msg=name):
+                corpus.execute(name, args)
 
     def test_title_match_outranks_body_match(self):
         corpus = _ranking_corpus()
@@ -491,6 +534,7 @@ class ContentBundleTests(unittest.TestCase):
 
 
 def test_description_weight_beats_text_and_equal_weights_reverse_order(monkeypatch):
+    monkeypatch.setattr(content_module, "_labs_catalog_active", lambda: False)
     corpus = _description_weighting_corpus()
     assert corpus.rank("quorvex") == ["zzz-description-only", "aaa-text-only"]
 
@@ -514,6 +558,7 @@ def test_committed_bundle_artifacts_all_carry_finance_statement():
 
 
 def test_title_weight_beats_description_and_swap_reverses_order(monkeypatch):
+    monkeypatch.setattr(content_module, "_labs_catalog_active", lambda: False)
     corpus = _title_weighting_corpus()
     assert corpus.rank("quorvex") == ["zzz-title-only", "aaa-description-only"]
 

@@ -25,7 +25,7 @@
         {
           "id": "privacy",
           "title": "Privacy and limits",
-          "text": "This service is read-only. Do not submit personal information, credentials or private documents. Requests are subject to bounded input, pagination and rate limits. Operational measurement uses aggregate tool outcomes without retaining tool arguments or query text. Client providers may apply their own retention policies. Provider-backed financial and collectibles values remain withheld."
+          "text": "Catalog, content, calculation, and metadata tools are read-only. The separate send_contact_message tool forwards a sender-approved name, reply email, topic, and message to Eric Caskey's first-party contact endpoint; it is never part of the read-only REST bridge. Do not submit credentials, private documents, or personal information unless you intentionally use that contact tool. Requests are subject to bounded input, pagination, and rate limits. Operational measurement uses aggregate tool outcomes without retaining tool arguments, query text, or contact message contents. Client providers may apply their own retention policies. Provider-backed financial and collectibles values remain withheld."
         }
       ],
       "dataset": null
