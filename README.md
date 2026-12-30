@@ -133,7 +133,8 @@ python -m ruff format --check public_mcp
 
 ## License
 
-Source code in this repository is licensed under the MIT License (see `LICENSE`).
-Published essays, case studies, and owner prose under `public_mcp/data/` remain
-Copyright (c) Eric Caskey, All Rights Reserved, with canonical URLs on
-`https://caskeycoding.com`.
+Source code and tests in this repository are licensed under the MIT License
+(see `LICENSE`). Published essays, blog posts, case studies, and owner-authored
+prose snapshots packaged under `public_mcp/data/` remain Copyright (c) Eric
+Caskey, All Rights Reserved (see `NOTICE` and `public_mcp/data/LICENSE`), with
+canonical publications at `https://caskeycoding.com`.

@@ -1,0 +1,10 @@
+Published Prose & Snapshot Content Notice (`public_mcp/data/`)
+
+The MIT License in the root `LICENSE` file applies to the source code and tests
+in this repository.
+
+Published essays, blog posts, case studies, and owner-authored prose packaged
+under `public_mcp/data/` (including `content-bundle.json`, `content-index.json`,
+and `public_content.json`) remain Copyright (c) Eric Caskey, All Rights
+Reserved. Canonical publications live at https://caskeycoding.com; attribution
+does not grant redistribution rights.

@@ -1,4 +1,4 @@
-MIT License (Source Code)
+MIT License
 
 Copyright (c) 2026 Eric Caskey
 
@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Published Prose & Snapshot Content Notice (`public_mcp/data/`)
-
-The MIT License above applies to the source code and tests in this repository.
-Published essays, blog posts, case studies, and owner-authored prose packaged
-under `public_mcp/data/` (including `content-bundle.json`, `content-index.json`,
-and `public_content.json`) remain Copyright (c) Eric Caskey, All Rights
-Reserved. Canonical publications live at https://caskeycoding.com; attribution
-does not grant redistribution rights.
