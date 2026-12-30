@@ -2,6 +2,8 @@
 
 [![mcptry](https://mcptry.com/badge/com.caskeycoding/public-mcp)](https://mcptry.com/servers/com.caskeycoding/public-mcp) [![Glama MCP](https://glama.ai/mcp/servers/CaskeyCoding/caskeycoding-public-mcp/badges/score.svg)](https://glama.ai/mcp/servers/CaskeyCoding/caskeycoding-public-mcp)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-caskeycoding-caskeycoding-public-mcp-898843fd/badge.svg)](https://www.tensorblock.co/mcp/servers/github-caskeycoding-caskeycoding-public-mcp-898843fd)
+
 Public Streamable HTTP Model Context Protocol (MCP) server for Eric Caskey's
 published engineering posts, case studies, methodologies, dataset definitions,
 textbook math calculators, and contact tools from
