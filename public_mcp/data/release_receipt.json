@@ -1,0 +1,64 @@
+{
+  "revision": "owner-text-2026-12-28-v3",
+  "approved_ids": [
+    "public-mcp",
+    "public-mcp-methodology",
+    "public-mcp-catalog",
+    "pokemon-project-guide",
+    "pokemon-comparison-method",
+    "pokemon-vs-market"
+  ],
+  "sha256": "2c12a98f81f5f46c7caf40990ae5cc4df7d4971b5b01957d0df377dd6e7dfbed",
+  "catalog_release": {
+    "version": "1.5.0",
+    "catalog_hash": "5ec97e2b1ee53e3e735cc31b37e8f734d5eff9ed75eaf9087d62e514a836adf1",
+    "catalog_file_sha256": "d057cf43f1c576c777f60f013bf5c5941585ecee8e5239a43a16b4e04d40e041",
+    "mcp_tool_count": 28,
+    "rest_read_only_tool_count": 27,
+    "rest_excluded_tools": [
+      "send_contact_message"
+    ],
+    "unreleased_atlas_tools": [
+      "list_atlas_series",
+      "get_atlas_series",
+      "compare_atlas_series"
+    ]
+  },
+  "snapshot_provenance": {
+    "changes": {
+      "snapshot_at": "2026-12-28T13:45:23Z",
+      "source_commit": "1c750696f8146ab3908cab32d6694521d13392df",
+      "entry_count": 150,
+      "ledger_sha256": "982d86b284704c783b0ca97ed9f5f97225a80e6cd9dcf14e67ad3bed9ceb6ec9"
+    },
+    "art": {
+      "snapshot_at": "2026-12-29T02:02:31.746357+00:00",
+      "source_commit": "7cda4f192dcd1813b3b71c2b2c23fa0502d546f6",
+      "record_count": 12,
+      "collection_count": 5
+    },
+    "atlas": {
+      "as_of": "2026-12-22",
+      "bundle_sha256": "0a7ac0dd0264ab624124b8ea97c83cc5614b4b44b8b8c146cc46c03253b0cf7d",
+      "bundle_bytes": 2230011,
+      "series_count": 129,
+      "held_series": [
+        "federal-register-executive-orders",
+        "federal-register-proclamations",
+        "federal-register-topic-crypto",
+        "federal-register-topic-defense",
+        "federal-register-topic-energy",
+        "federal-register-topic-health-care",
+        "federal-register-topic-technology-antitrust",
+        "federal-register-topic-trade-and-tariffs",
+        "tsa-checkpoint-travelers",
+        "us-initial-jobless-claims"
+      ],
+      "readback_pair": [
+        "us-regular-gasoline-price",
+        "wikipedia-views-apple"
+      ],
+      "source_copy": "https://caskeycoding.com/data/signal-atlas.json"
+    }
+  }
+}
